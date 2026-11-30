@@ -7,7 +7,9 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && pagefind --site dist && node copy-pagefind.mjs && node security-headers.mjs && node check-links.mjs",
+    "build": "astro build && pagefind --site dist && node copy-pagefind.mjs && node security-headers.mjs && node check-links.mjs",
+    "check": "astro check",
+    "build:all": "astro check && npm run build",
     "check:links": "node check-links.mjs",
     "preview": "astro preview",
     "sync": "astro sync",

@@ -1,7 +1,7 @@
 /* eslint-disable no-console */
 // Post-build validation: verifies all internal links, anchors, and images across dist/
 // to prevent dead links, broken fragments, and missing assets.
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 

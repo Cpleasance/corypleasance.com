@@ -33,11 +33,25 @@ jobs:
       - name: "📦 Install dependencies"
         run: npm ci
 
+      - name: "⚡ Cache Astro build cache"
+        uses: actions/cache@v4
+        with:
+          path: |
+            .astro
+            node_modules/.astro
+          key: ${{ runner.os }}-astro-${{ hashFiles('**/package-lock.json', 'astro.config.*', 'astro-paper.config.*') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-astro-${{ hashFiles('**/package-lock.json', 'astro.config.*', 'astro-paper.config.*') }}-
+            ${{ runner.os }}-astro-
+
       - name: "🔎 Lint code"
         run: npm run lint
 
       - name: "📝 Checking code format"
         run: npm run format:check
+
+      - name: "🔍 Type check"
+        run: npm run check
 
       - name: "🚀 Build the project"
         run: npm run build

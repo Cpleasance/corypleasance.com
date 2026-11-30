@@ -1,8 +1,9 @@
 import type { APIRoute } from "astro";
 import satori from "satori";
 import sharp from "sharp";
-import { fontData, experimental_getFontFileURL } from "astro:assets";
+import { fontData } from "astro:assets";
 import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
+import { getFontBuffer } from "@/utils/renderOgCard";
 import config from "@/config";
 
 export const GET: APIRoute = async context => {
@@ -15,12 +16,8 @@ export const GET: APIRoute = async context => {
   }
 
   const [regularData, boldData] = await Promise.all([
-    fetch(experimental_getFontFileURL(regularFontPath, context.url)).then(res =>
-      res.arrayBuffer()
-    ),
-    fetch(experimental_getFontFileURL(boldFontPath, context.url)).then(res =>
-      res.arrayBuffer()
-    ),
+    getFontBuffer(regularFontPath, context.url),
+    getFontBuffer(boldFontPath, context.url),
   ]);
 
   const svg = await satori(

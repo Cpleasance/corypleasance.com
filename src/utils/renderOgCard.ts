@@ -5,6 +5,37 @@ import { join } from "node:path";
 import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
 import config from "@/config";
 
+let cachedAvatarDataUrl: Promise<string> | null = null;
+const fontBufferCache = new Map<string, Promise<ArrayBuffer>>();
+
+export function getFontBuffer(
+  fontPath: string,
+  url: URL
+): Promise<ArrayBuffer> {
+  const fileUrl = experimental_getFontFileURL(fontPath, url).toString();
+  let promise = fontBufferCache.get(fileUrl);
+  if (!promise) {
+    promise = fetch(fileUrl).then(res => res.arrayBuffer());
+    fontBufferCache.set(fileUrl, promise);
+  }
+  return promise;
+}
+
+function getAvatarDataUrl(): Promise<string> {
+  if (!cachedAvatarDataUrl) {
+    cachedAvatarDataUrl = sharp(
+      join(process.cwd(), "src", "assets", "avatar.png")
+    )
+      .resize(100, 100, { kernel: "nearest" })
+      .png()
+      .toBuffer()
+      .then(
+        pngBuffer => `data:image/png;base64,${pngBuffer.toString("base64")}`
+      );
+  }
+  return cachedAvatarDataUrl;
+}
+
 /**
  * Renders the site's 1200x630 link-preview card (title, optional subtitle,
  * avatar, name and domain) as a PNG response.
@@ -22,23 +53,11 @@ export async function renderOgCard(
     throw new Error("Cannot find the font path.");
   }
 
-  const [regularData, boldData] = await Promise.all([
-    fetch(experimental_getFontFileURL(regularFontPath, url)).then(res =>
-      res.arrayBuffer()
-    ),
-    fetch(experimental_getFontFileURL(boldFontPath, url)).then(res =>
-      res.arrayBuffer()
-    ),
+  const [regularData, boldData, avatarDataUrl] = await Promise.all([
+    getFontBuffer(regularFontPath, url),
+    getFontBuffer(boldFontPath, url),
+    getAvatarDataUrl(),
   ]);
-
-  // 400px pixel art scaled 4:1 with nearest-neighbour so it stays crisp.
-  const avatarPng = await sharp(
-    join(process.cwd(), "src", "assets", "avatar.png")
-  )
-    .resize(100, 100, { kernel: "nearest" })
-    .png()
-    .toBuffer();
-  const avatarDataUrl = `data:image/png;base64,${avatarPng.toString("base64")}`;
 
   const heading = [
     {
