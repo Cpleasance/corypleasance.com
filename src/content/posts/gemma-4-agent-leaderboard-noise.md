@@ -8,7 +8,7 @@ tags:
   - agents
   - machine-learning
   - kaggle
-readingTime: "7 min read"
+readingTime: "9 min read"
 ---
 
 This autumn I entered Kaggle's [Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent) competition, hosted by Google DeepMind. I went in solo, built a coding agent, and wrote a [paper-track entry](https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/writeups/new-writeup-1794239936181) on how to evaluate agents honestly when the leaderboard is noisy.
@@ -29,15 +29,29 @@ A few rules shaped everything:
 - **Two final selections.** Only those two count for the private leaderboard.
 - **A $10k bonus for the small model (E4B)**, but only if an E4B submission is one of your two finals.
 
-## What I built
+## What I built, and what actually helped
 
-My agent ran Gemma 4 31B with six tools: run a shell command, read a file, edit a file, write a file, check `git status`, and submit the patch. Most of the work went into getting it to stop exploring and actually make an edit.
+My agent ran Gemma 4 31B with six tools: run a shell command, read a file, edit a file, write a file, check `git status`, and submit the patch. Most of the work wasn't clever prompting. It was finding the places where the harness quietly broke the agent, and working around them.
 
-The most useful setting was the tool-call budget. The harness only tells the model "finalize your edits and call submit_patch soon" when 10 or fewer calls are left. With 28 calls, that nudge arrives at call 18. With the early default of 100, it never arrived inside the time limit, and the agent would read code until it timed out with nothing submitted.
+**The finish nudge.** The harness only tells the model "finalize your edits and call submit_patch soon" when 10 or fewer tool calls are left. With the early default of 100 calls, that never arrived inside the time limit, so the agent would read code until it timed out with nothing submitted. With a budget of 28, the nudge lands at call 18. This was the single most useful setting I found.
+
+**Edits that couldn't work.** Early on, the harness passed tool output back JSON-escaped, so the model copied `\"` into the text it was trying to find and replace. Every edit with an escaped quote in it failed: 23 out of 23. I switched the agent to editing by line number instead, which took edit success from 39% to 81% on 41 held-out tasks. The harness was patched on 30 September, so this one stopped mattering, but until then it was the difference between an agent that could edit and one that couldn't.
+
+**Forgetting everything mid-task.** When the context passed about 14,000 tokens, the harness summarised older turns, but the summariser only kept text. My agent's turns were all tool calls, so after a summary it remembered nothing it had read or tested. That happened in 108 of 172 local runs. I gave it a scratch file and `git diff` to rebuild its state from.
+
+**Thinking has to stay on.** With thinking switched off, the agent made 82 malformed tool calls across 17 runs, against 2 with it on. Malformed calls didn't count towards the call limit, so a bad run could loop until the turn ceiling.
+
+**Checks before submitting.** A syntax check on every edited file, a reproduction script that had to fail before the fix and pass after, and a rule never to submit an empty diff.
+
+**A 60-second pre-flight check.** My very first submission scored 0.00 because a config path resolved from the wrong folder. After that, every package went through a quick CPU check of its config, paths and time limits before I spent a day's submission on it.
+
+My failure analysis also turned up something I didn't expect: finding the right code wasn't the problem. On one 30-task set, in all 13 winnable tasks the agent missed, it had already looked at the code that needed changing within 10 steps. It failed at making the edit, not at the search.
 
 My best public submission, v27, was v12 plus one change: a fixed test command the agent could copy, so it stopped wasting calls getting pytest to run.
 
-The paper-track entry covers the rest: a bug in how the harness escaped quotes that broke most edits, context compaction quietly throwing away everything the agent had read, and a 1,254-task held-out pool I mined for local testing.
+The changes I can point to are the ones that fixed real harness problems. Getting the call budget right was most of the jump from about 0.10 to 0.18 on the leaderboard. The checks I stacked on after v12 (the syntax check, the reproduction script, the scratch file) never moved it by more than the noise, which is the next section.
+
+The [paper-track entry](https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/writeups/new-writeup-1794239936181) has the full numbers, plus a 1,254-task held-out pool I mined for local testing.
 
 ## How noisy it was
 
