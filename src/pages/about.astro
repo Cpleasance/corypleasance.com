@@ -21,8 +21,8 @@ const link = "hover:text-accent underline decoration-dashed underline-offset-4";
 
 const now = [
   {
-    title: "Helping with LLM red-teaming research",
-    body: "At Stirling, I'm helping build an automated system for red-teaming language models and measuring how well they hold up. A paper is in progress.",
+    title: "LLM red-teaming research",
+    body: "At Stirling, I designed and built an automated system for red-teaming language models and measuring how well they hold up. I'm co-authoring the paper, which is in progress.",
   },
   {
     title: "Competitions",
@@ -129,6 +129,20 @@ const visitedCountries = [
       </div>
     </section>
 
+    <section id="now" class="border-border mt-12 border-t pt-10">
+      <h2 class="text-xl font-semibold tracking-wide">What I'm working on</h2>
+      <ul class="mt-6 space-y-6">
+        {now.map(n => (
+          <li>
+            <h3 class="font-semibold text-foreground">{n.title}</h3>
+            <p class="mt-1 text-sm sm:text-base leading-relaxed opacity-80">
+              {n.body}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     <!-- Personal Interests / Beyond the screen -->
     <section id="interests" class="border-border mt-12 border-t pt-10">
       <h2 class="text-xl font-semibold tracking-wide">Beyond the screen</h2>
@@ -186,20 +200,6 @@ const visitedCountries = [
           </div>
         </details>
       </div>
-    </section>
-
-    <section id="now" class="border-border mt-12 border-t pt-10">
-      <h2 class="text-xl font-semibold tracking-wide">What I'm working on</h2>
-      <ul class="mt-6 space-y-6">
-        {now.map(n => (
-          <li>
-            <h3 class="font-semibold text-foreground">{n.title}</h3>
-            <p class="mt-1 text-sm sm:text-base leading-relaxed opacity-80">
-              {n.body}
-            </p>
-          </li>
-        ))}
-      </ul>
     </section>
 
     <section id="university" class="border-border mt-12 border-t pt-10">

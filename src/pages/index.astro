@@ -23,12 +23,13 @@ const link = "hover:text-accent underline decoration-dashed underline-offset-4";
 // The bronze-medal project already has a post, so it isn't repeated here.
 const work = [
   {
-    label: "Kaggle · Gemma 4 paper track",
-    title: "It Shouldn't Matter What Task Is Given",
-    blurb: "A held-out task pool and a pre-flight suite for evaluating agents.",
-    href: "https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/writeups/new-writeup-1794239936181",
-    tags: ["LLM Evaluation", "Benchmarking", "Python"],
-    cta: "Kaggle Write-up ↗",
+    label: "Kaggle · AI Security",
+    title: "Bronze Medal: AI Agent Security",
+    blurb:
+      "Top 7% of 4,186 teams. The guardrail only traced untrusted input into later privileged actions, so my attack made the privileged action first.",
+    href: "/posts/kaggle-agent-security-bronze",
+    tags: ["Red-Teaming", "Agents", "Python"],
+    cta: "Write-up →",
   },
   {
     label: "Python · MCP server",
@@ -40,13 +41,21 @@ const work = [
     cta: "GitHub ↗",
   },
   {
-    label: "Rust · Systems & GUI",
-    title: "WakeWorkstation",
+    label: "Kaggle · Quant Finance",
+    title: "Hull Tactical Market Prediction",
     blurb:
-      "One-click remote PC Wake-on-LAN, reachability polling & Moonlight game streaming launcher via Raspberry Pi SSH relay.",
-    href: "https://github.com/Cpleasance/wake-workstation",
-    tags: ["Rust", "egui", "Networking", "Moonlight"],
-    cta: "GitHub ↗",
+      "Top 13% of 3,677 teams, forecasting the S&P 500 with a small, heavily regularised XGBoost and purged walk-forward CV.",
+    href: "/posts/hull-tactical-market-prediction",
+    tags: ["Time Series", "XGBoost", "Python"],
+    cta: "Write-up →",
+  },
+  {
+    label: "Kaggle · Gemma 4 paper track",
+    title: "It Shouldn't Matter What Task Is Given",
+    blurb: "A held-out task pool and a pre-flight suite for evaluating agents.",
+    href: "https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/writeups/new-writeup-1794239936181",
+    tags: ["LLM Evaluation", "Benchmarking", "Python"],
+    cta: "Kaggle Write-up ↗",
   },
 ];
 ---
@@ -113,7 +122,7 @@ const work = [
 
     <section id="work" class="border-border mt-12 border-t pt-10">
       <h2 class="text-xl font-semibold tracking-wide">Selected work</h2>
-      <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="mt-4 grid gap-4 sm:grid-cols-2">
         {work.map(item => (
           <li>
             <a

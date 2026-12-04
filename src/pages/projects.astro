@@ -6,7 +6,7 @@ import Footer from "@/components/Footer.astro";
 import config from "@/config";
 
 type Project = {
-  category: "ml" | "agents" | "systems";
+  category: "security" | "ml" | "agents" | "systems";
   label: string;
   result?: string;
   title: string;
@@ -15,9 +15,9 @@ type Project = {
   links?: { text: string; href: string }[];
 };
 
-const mlProjects: Project[] = [
+const securityProjects: Project[] = [
   {
-    category: "ml",
+    category: "security",
     label: "Kaggle · AI Security",
     result: "Bronze Medal · Top 7% (290/4,186)",
     title: "AI Agent Security: Multi-Step Tool Attacks",
@@ -39,6 +39,26 @@ const mlProjects: Project[] = [
     ],
   },
   {
+    category: "security",
+    label: "Kaggle · Gemma 4 Paper Track",
+    title: "It Shouldn't Matter What Task Is Given",
+    blurb:
+      "A held-out task pool and a pre-flight evaluation suite for measuring whether agent benchmark results generalize across diverse prompt formulations.",
+    links: [
+      {
+        text: "Write-up",
+        href: "https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/writeups/new-writeup-1794239936181",
+      },
+      {
+        text: "Competition",
+        href: "https://www.kaggle.com/competitions/gemma-4-developer-agent-paper",
+      },
+    ],
+  },
+];
+
+const mlProjects: Project[] = [
+  {
     category: "ml",
     label: "Kaggle · Quant Finance",
     result: "Top 13% (479/3,677)",
@@ -59,28 +79,12 @@ const mlProjects: Project[] = [
   },
   {
     category: "ml",
-    label: "Kaggle · Gemma 4 Paper Track",
-    title: "It Shouldn't Matter What Task Is Given",
-    blurb:
-      "A held-out task pool and a pre-flight evaluation suite for measuring whether agent benchmark results generalize across diverse prompt formulations.",
-    links: [
-      {
-        text: "Write-up",
-        href: "https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/writeups/new-writeup-1794239936181",
-      },
-      {
-        text: "Competition",
-        href: "https://www.kaggle.com/competitions/gemma-4-developer-agent-paper",
-      },
-    ],
-  },
-  {
-    category: "ml",
     label: "Numerai · Quant Tournament",
     result: "Live Tournament",
     title: "Numerai Classic",
     blurb:
       "Competing as CPLEASANCE with a regularized LightGBM ensemble and era-aware cross-validation, trained on a local dual-RTX 3060 workstation.",
+    links: [{ text: "Profile", href: "https://numer.ai/~cpleasance" }],
   },
 ];
 
@@ -130,23 +134,10 @@ const systemsProjects: Project[] = [
   },
   {
     category: "systems",
-    label: "Rust · Linux CLI",
-    title: "thresholdctl",
+    label: "Rust · Linux Daemons & CLI",
+    title: "Laptop tools",
     blurb:
-      "CLI utility and udev rule generator for ThinkPad and Linux battery charge threshold management, featuring Desk and Travel profile switching to preserve battery longevity.",
-    links: [
-      {
-        text: "Code",
-        href: "https://github.com/Cpleasance/laptop-tools/tree/main/thresholdctl",
-      },
-    ],
-  },
-  {
-    category: "systems",
-    label: "Rust · Linux Daemon",
-    title: "powerwatch",
-    blurb:
-      "Switches laptop to responsive battery scaling when unplugged, monitors wattage budgets in real time, and pauses heavy background tasks.",
+      "Three small Rust tools that fixed my ThinkPad on Linux: powerwatch stops 400 MHz throttling on battery, thresholdctl manages charge limits, and resumecheck recovers hardware and network after sleep.",
     links: [
       {
         text: "Write-up",
@@ -154,24 +145,7 @@ const systemsProjects: Project[] = [
       },
       {
         text: "Code",
-        href: "https://github.com/Cpleasance/laptop-tools/tree/main/powerwatch",
-      },
-    ],
-  },
-  {
-    category: "systems",
-    label: "Rust · Linux Daemon",
-    title: "resumecheck",
-    blurb:
-      "Holds a systemd sleep delay inhibitor, auto-recovers failed hardware like the fingerprint reader, and verifies connectivity immediately after waking.",
-    links: [
-      {
-        text: "Write-up",
-        href: "/posts/fixing-linux-battery-stutter-with-rust",
-      },
-      {
-        text: "Code",
-        href: "https://github.com/Cpleasance/laptop-tools/tree/main/resumecheck",
+        href: "https://github.com/Cpleasance/laptop-tools",
       },
     ],
   },
@@ -186,16 +160,19 @@ const systemsProjects: Project[] = [
 ];
 
 const totalProjects =
-  mlProjects.length + aiProjects.length + systemsProjects.length;
+  securityProjects.length +
+  mlProjects.length +
+  aiProjects.length +
+  systemsProjects.length;
 
 const groups = [
   {
-    id: "ml",
-    heading: "Machine Learning & Competitions",
-    count: mlProjects.length,
+    id: "security",
+    heading: "AI Security & Evaluation",
+    count: securityProjects.length,
     description:
-      "Adversarial security benchmarks, quantitative finance forecasting, and competitive Kaggle rankings.",
-    items: mlProjects,
+      "Attacking agent guardrails and measuring whether agent evaluations hold up.",
+    items: securityProjects,
   },
   {
     id: "agents",
@@ -204,6 +181,14 @@ const groups = [
     description:
       "Published Model Context Protocol servers, rate-limit budget guards, and developer bridges.",
     items: aiProjects,
+  },
+  {
+    id: "ml",
+    heading: "Machine Learning & Quant",
+    count: mlProjects.length,
+    description:
+      "Market forecasting competitions, validated with time-aware cross-validation.",
+    items: mlProjects,
   },
   {
     id: "systems",
@@ -219,7 +204,7 @@ const groups = [
 <Layout
   title={`Projects | ${config.site.title}`}
   ogImage="/og/projects.png"
-  description="AI agents, systems engineering, Linux tools, and competitive machine learning projects by Cory Pleasance."
+  description="AI security, agent tooling, machine learning competitions, and systems projects by Cory Pleasance."
 >
   <Header />
 
@@ -229,8 +214,8 @@ const groups = [
     <div class="space-y-2">
       <h1 class="text-3xl font-bold sm:text-4xl">Projects</h1>
       <p class="text-sm opacity-75 sm:text-base">
-        A collection of open-source tools, system daemons, agent frameworks, and
-        competition benchmarks.
+        AI security work first, then agent tooling, machine learning competitions,
+        and systems projects.
       </p>
     </div>
 
@@ -245,10 +230,10 @@ const groups = [
       </button>
       <button
         class="chip rounded-lg border border-border bg-muted/30 px-3 py-1.5 font-mono text-xs font-semibold text-foreground/85 transition-all hover:border-accent hover:text-accent"
-        data-filter="ml"
+        data-filter="security"
         aria-pressed="false"
       >
-        ML & Competitions ({mlProjects.length})
+        AI Security ({securityProjects.length})
       </button>
       <button
         class="chip rounded-lg border border-border bg-muted/30 px-3 py-1.5 font-mono text-xs font-semibold text-foreground/85 transition-all hover:border-accent hover:text-accent"
@@ -256,6 +241,13 @@ const groups = [
         aria-pressed="false"
       >
         AI Agents ({aiProjects.length})
+      </button>
+      <button
+        class="chip rounded-lg border border-border bg-muted/30 px-3 py-1.5 font-mono text-xs font-semibold text-foreground/85 transition-all hover:border-accent hover:text-accent"
+        data-filter="ml"
+        aria-pressed="false"
+      >
+        ML & Quant ({mlProjects.length})
       </button>
       <button
         class="chip rounded-lg border border-border bg-muted/30 px-3 py-1.5 font-mono text-xs font-semibold text-foreground/85 transition-all hover:border-accent hover:text-accent"

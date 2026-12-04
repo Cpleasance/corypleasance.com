@@ -9,7 +9,7 @@ const pages = {
   },
   projects: {
     title: "Projects",
-    subtitle: "Competitions, research code and systems projects.",
+    subtitle: "AI security, agent tooling, competitions and systems projects.",
   },
   experience: {
     title: "Experience",
