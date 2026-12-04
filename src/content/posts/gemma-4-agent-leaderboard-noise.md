@@ -33,7 +33,7 @@ A few rules shaped everything:
 
 My agent ran Gemma 4 31B with six tools: run a shell command, read a file, edit a file, write a file, check `git status`, and submit the patch. Most of the work wasn't clever prompting. It was finding the places where the harness quietly broke the agent, and working around them.
 
-**The finish nudge.** The harness only tells the model "finalize your edits and call submit_patch soon" when 10 or fewer tool calls are left. With the early default of 100 calls, that never arrived inside the time limit, so the agent would read code until it timed out with nothing submitted. With a budget of 28, the nudge lands at call 18. This was the single most useful setting I found.
+**The finish nudge.** The harness only tells the model "finalize your edits and call submit_patch soon" when 10 or fewer tool calls are left. With the early default of 100 calls, that never arrived inside the time limit, so the agent would read code until it timed out with nothing submitted. With a budget of 28, the nudge lands at call 18. The strongest public notebooks were already using 28 calls. Reading the harness source is how I worked out why it worked, and it was the single most useful setting in my agent.
 
 **Edits that couldn't work.** Early on, the harness passed tool output back JSON-escaped, so the model copied `\"` into the text it was trying to find and replace. Every edit with an escaped quote in it failed: 23 out of 23. I switched the agent to editing by line number instead, which took edit success from 39% to 81% on 41 held-out tasks. The harness was patched on 30 September, so this one stopped mattering, but until then it was the difference between an agent that could edit and one that couldn't.
 
@@ -49,7 +49,7 @@ My failure analysis also turned up something I didn't expect: finding the right 
 
 My best public submission, v27, was v12 plus one change: a fixed test command the agent could copy, so it stopped wasting calls getting pytest to run.
 
-The changes I can point to are the ones that fixed real harness problems. Getting the call budget right was most of the jump from about 0.10 to 0.18 on the leaderboard. The checks I stacked on after v12 (the syntax check, the reproduction script, the scratch file) never moved it by more than the noise, which is the next section.
+The changes I can point to are the ones that fixed real harness problems. Moving to the 28-call budget came with my jump from about 0.10 to 0.18 on the leaderboard. The checks I stacked on after v12 (the syntax check, the reproduction script, the scratch file) never moved it by more than the noise, which is the next section.
 
 The [paper-track entry](https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/writeups/new-writeup-1794239936181) has the full numbers, plus a 1,254-task held-out pool I mined for local testing.
 
