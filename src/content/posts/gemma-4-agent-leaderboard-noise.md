@@ -120,3 +120,9 @@ The submissions that held up were the ones with steady evidence. v12 scored 0.18
 - **Spread your final picks.** Two different strong candidates beat the best one plus a long shot.
 
 I'm in Kaggle's [Name That LLM](https://www.kaggle.com/competitions/name-that-llm) competition now, which closes on 13 January. Its organisers say the public and private leaderboards use different mixes of models, so the same trap is there. This time I'm picking on cross-validation, not on the public score.
+
+## Sources
+
+- [Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent), the competition on Kaggle.
+- [My paper-track write-up](https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/writeups/new-writeup-1794239936181), Gemma 4 Developer Agent paper track.
+- [Name That LLM](https://www.kaggle.com/competitions/name-that-llm), the competition on Kaggle.

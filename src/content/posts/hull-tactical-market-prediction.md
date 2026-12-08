@@ -133,3 +133,11 @@ These are my own approximations from public data (the S&P 500 price index, with 
 - **Small, regularised models are a good default on noisy data.** That part I'd keep.
 
 Top 13% with a model that had a train/serve bug in it tells me the fundamentals were sound. Next time I want the result to come from the model working as designed, not in spite of it.
+
+## Sources
+
+- [Hull Tactical Market Prediction](https://www.kaggle.com/competitions/hull-tactical-market-prediction), the competition on Kaggle.
+- [S&P 500 daily series](https://fred.stlouisfed.org/series/SP500), FRED.
+- [Major US stock indexes fall over 5% in March](https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/4/major-us-stock-indexes-fall-over-5-in-march-100297973), S&P Global, April 2026.
+- [S&P 500 hits record, set for best month since 2020](https://www.thinkadvisor.com/2026/04/30/sp-500-hits-record-set-for-best-month-since-2020/), ThinkAdvisor, 30 April 2026.
+- [My code and both submissions](https://github.com/Cpleasance/hull-tactical-market-prediction) on GitHub.

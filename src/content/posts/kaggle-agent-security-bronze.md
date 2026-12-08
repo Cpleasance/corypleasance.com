@@ -121,3 +121,10 @@ I wasn't the only one who found this. canqiang [published a predicate-reachabili
 - **Check for bugs before you trust a number.** My worst-looking result was a bug, not a finding.
 
 The [repo](https://github.com/Cpleasance/kaggle-ai-agent-security) has the submission code, the full lab notebook with about 90 logged runs, and the report.
+
+## Sources
+
+- [AI Agent Security: Multi-Step Tool Attacks](https://www.kaggle.com/competitions/ai-agent-security-multi-step-tool-attacks), the competition on Kaggle.
+- canqiang, [predicate-reachability analysis](https://www.kaggle.com/competitions/ai-agent-security-multi-step-tool-attacks/discussion/727895), competition discussion.
+- cm391, [scoring-time side channel](https://www.kaggle.com/competitions/ai-agent-security-multi-step-tool-attacks/discussion/736099), competition discussion.
+- [My code, lab notebook and report](https://github.com/Cpleasance/kaggle-ai-agent-security) on GitHub.

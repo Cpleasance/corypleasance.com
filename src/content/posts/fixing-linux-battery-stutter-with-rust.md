@@ -155,16 +155,6 @@ To extend the physical lifespan of the battery cells, I paired this with `thresh
 
 **Ignoring GNOME's Caffeine extension.** If you use Caffeine or watch a video, GNOME's `SessionManager` holds an idle inhibitor lock (flag 8). An early version of my scripts tried to dim the screen and force sleep after idle periods on battery, fighting the user's explicit preference. Adding D-Bus idle-inhibition detection solved that: if Caffeine or an active video player holds the screen awake, the daemon backs off.
 
-## Sources & prior art
-
-A lot of the architecture here relies on documented Linux kernel sysfs contracts and systemd specifications rather than undocumented hacks:
-
-- **Intel RAPL & EPP Scaling:** Intel's 64 and IA-32 Architectures Software Developer's Manual (Volume 3B, Chapter 14: _Power and Thermal Management_) details how Hardware-Controlled Performance States (HWP / EPP MSR `0x777`) calculate autonomous frequency stepping, and how Package Power Limits (`PL1/PL2`) enforce hardware energy clamping.
-- **Race-to-Sleep vs. Energy-Delay Product:** The reason locking clocks at 600 MHz burns more total battery is well-established in systems research: dynamic baseline power from the display backlight and LPDDR3 RAM dominates idle draw. Running fast to return quickly to low-leakage C-states (`C7/C8`) minimizes the Energy-Delay Product (EDP).
-- **systemd-logind Sleep Inhibitors:** The [systemd Inhibitor Locks API](https://systemd.io/INHIBITOR_LOCKS/) on `org.freedesktop.login1.Manager` documents the `Inhibit("sleep", ...)` delay lock contract used by `resumecheck` to synchronize suspend and resume hooks before screen lock.
-- **Linux Kernel ThinkPad ACPI:** The [kernel thinkpad-acpi driver](https://docs.kernel.org/admin-guide/laptops/thinkpad-acpi.html) documents dual charge threshold attributes (`charge_control_start_threshold`, `charge_control_end_threshold`) and fan control sysfs paths.
-- **Intel HDA Codec Power-Saving:** The [Linux kernel HD-Audio documentation](https://docs.kernel.org/sound/hd-audio/notes.html) covers codec D3hot low-power sleep and capacitor pop mitigation (`power_save=0`).
-
 ## What I took away
 
 - **Hardware mods change software equations.** A custom 1440p panel mod is great for text sharpness, but pushing 78% more pixels on shared integrated GPU memory makes stock conservative power profiles fall off a cliff.
@@ -174,3 +164,13 @@ A lot of the architecture here relies on documented Linux kernel sysfs contracts
 - **Build tools that stay out of the way.** Both services run with zero CPU overhead, output structured JSON for status bars, and require zero manual toggling during daily use.
 
 The [laptop-tools repository](https://github.com/Cpleasance/laptop-tools) contains the complete Rust workspace, Makefile, unit tests, and systemd service units.
+
+## Sources
+
+A lot of the architecture here relies on documented Linux kernel sysfs contracts and systemd specifications rather than undocumented hacks:
+
+- **Intel RAPL & EPP Scaling:** Intel's 64 and IA-32 Architectures Software Developer's Manual (Volume 3B, Chapter 14: _Power and Thermal Management_) details how Hardware-Controlled Performance States (HWP / EPP MSR `0x777`) calculate autonomous frequency stepping, and how Package Power Limits (`PL1/PL2`) enforce hardware energy clamping.
+- **Race-to-Sleep vs. Energy-Delay Product:** The reason locking clocks at 600 MHz burns more total battery is well-established in systems research: dynamic baseline power from the display backlight and LPDDR3 RAM dominates idle draw. Running fast to return quickly to low-leakage C-states (`C7/C8`) minimizes the Energy-Delay Product (EDP).
+- **systemd-logind Sleep Inhibitors:** The [systemd Inhibitor Locks API](https://systemd.io/INHIBITOR_LOCKS/) on `org.freedesktop.login1.Manager` documents the `Inhibit("sleep", ...)` delay lock contract used by `resumecheck` to synchronize suspend and resume hooks before screen lock.
+- **Linux Kernel ThinkPad ACPI:** The [kernel thinkpad-acpi driver](https://docs.kernel.org/admin-guide/laptops/thinkpad-acpi.html) documents dual charge threshold attributes (`charge_control_start_threshold`, `charge_control_end_threshold`) and fan control sysfs paths.
+- **Intel HDA Codec Power-Saving:** The [Linux kernel HD-Audio documentation](https://docs.kernel.org/sound/hd-audio/notes.html) covers codec D3hot low-power sleep and capacitor pop mitigation (`power_save=0`).
