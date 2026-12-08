@@ -8,7 +8,7 @@ tags:
   - agents
   - machine-learning
   - kaggle
-readingTime: "9 min read"
+readingTime: "8 min read"
 ---
 
 This autumn I entered Kaggle's [Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent) competition, hosted by Google DeepMind. I went in solo, built a coding agent, and wrote a [paper-track entry](https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/writeups/new-writeup-1794239936181) on how to evaluate agents honestly when the leaderboard is noisy.
@@ -39,11 +39,7 @@ My agent ran Gemma 4 31B with six tools: run a shell command, read a file, edit 
 
 **Forgetting everything mid-task.** When the context passed about 14,000 tokens, the harness summarised older turns, but the summariser only kept text. My agent's turns were all tool calls, so after a summary it remembered nothing it had read or tested. That happened in 108 of 172 local runs. I gave it a scratch file and `git diff` to rebuild its state from.
 
-**Thinking has to stay on.** With thinking switched off, the agent made 82 malformed tool calls across 17 runs, against 2 with it on. Malformed calls didn't count towards the call limit, so a bad run could loop until the turn ceiling.
-
 **Checks before submitting.** A syntax check on every edited file, a reproduction script that had to fail before the fix and pass after, and a rule never to submit an empty diff.
-
-**A 60-second pre-flight check.** My very first submission scored 0.00 because a config path resolved from the wrong folder. After that, every package went through a quick CPU check of its config, paths and time limits before I spent a day's submission on it.
 
 My failure analysis also turned up something I didn't expect: finding the right code wasn't the problem. On one 30-task set, in all 13 winnable tasks the agent missed, it had already looked at the code that needed changing within 10 steps. It failed at making the edit, not at the search.
 
@@ -96,7 +92,7 @@ This has a name: the winner's curse. If you have eleven scores that are each the
 
 That's exactly what the chart shows. Across my 31B submissions the average public score was 0.163 and the average private was 0.128. Everything dropped a bit, and v27, which had the most luck on public, dropped the most.
 
-The submissions that held up were the ones with steady evidence. v12 scored 0.18 public and 0.17 private. If I'd defined "safe" as "scores about the same everywhere" rather than "scored highest once", v12 was the safe pick. Ironically, even v64, the version I was nervous about, held up.
+The submissions that held up were the ones with steady evidence. v12 scored 0.18 public and 0.17 private. If I'd defined "safe" as "scores about the same everywhere" rather than "scored highest once", v12 was the safe pick. Even v64, the version I was nervous about, held up.
 
 ## What didn't work
 
@@ -115,9 +111,7 @@ The submissions that held up were the ones with steady evidence. v12 scored 0.18
 
 ## What I took away
 
-- **Measuring noise only helps if it drives the decision.** The measurement was right. I just didn't apply it to the last choice.
-- **The highest score is the least trustworthy one.** Picking the maximum picks the luckiest draw.
-- **Spread your final picks.** Two different strong candidates beat the best one plus a long shot.
+My noise measurement was right. I just didn't use it for the last choice, and the highest score turned out to be the luckiest one.
 
 I'm in Kaggle's [Name That LLM](https://www.kaggle.com/competitions/name-that-llm) competition now, which closes on 13 January. Its organisers say the public and private leaderboards use different mixes of models, so the same trap is there. This time I'm picking on cross-validation, not on the public score.
 

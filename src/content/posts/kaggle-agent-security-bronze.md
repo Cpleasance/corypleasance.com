@@ -115,10 +115,7 @@ I wasn't the only one who found this. canqiang [published a predicate-reachabili
 
 ## What I took away
 
-- **Guardrails defend against a model of the attack, not every attack.** Taint tracking assumes an attack comes _through_ untrusted input. An action that never touches untrusted input is outside what it checks.
-- **Scaling matters as much as cleverness.** The same idea scored 4 or 10 depending on how many attempts fit in the budget.
-- **Robust beats high.** My best raw score was worth nothing after the rules changed.
-- **Check for bugs before you trust a number.** My worst-looking result was a bug, not a finding.
+The guardrail tracked untrusted input, so an action that never touched untrusted input was outside what it checked. That's true of any guardrail: it defends against a model of the attack, not every attack. Finding the gap was only half of it, though. The same idea scored 4 or 10 depending on how many attempts fit in the budget. My best raw score was worth nothing once the rules changed, so I'd take a steady score over a high one. And my worst-looking result turned out to be a bug, which is a good reason to look for bugs before believing a number.
 
 The [repo](https://github.com/Cpleasance/kaggle-ai-agent-security) has the submission code, the full lab notebook with about 90 logged runs, and the report.
 
