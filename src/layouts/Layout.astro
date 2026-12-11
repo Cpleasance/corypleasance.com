@@ -91,6 +91,14 @@ const rssHref = getAssetPath("rss.xml");
       <meta name="google-site-verification" content={site.googleVerification} />
     )}
 
+    <!-- Cloudflare Web Analytics -->
+    <script
+      is:inline
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token":"267890ee78a049beb021d7531ba061fb"}'
+    ></script>
+
     <!--
       Inline FOUC-prevention script: sets data-theme on <html> before
       the browser paints. Runs synchronously, no defer/async.
