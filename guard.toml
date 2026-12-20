@@ -80,9 +80,9 @@ message = "an ignored error hides failures; handle it, log it or let it raise"
 
 [checks.banned.log_grep_watcher]
 enabled = true
-pattern = 'grep\s+-q\b.*(ALL_DONE|_DONE|DONE)'
+pattern = 'grep\s+-q\b.*(ALL_DONE|_DONE|DONE)|grep\s+(-[a-zA-Z]*\s+)*-[a-zA-Z]*i[a-zA-Z]*\b.*(complete|error|fail|done)'
 globs = ["*.sh"]
-message = "a stale log line can fire this early; use guard job / guard wait"
+message = "loose status matching fires on stale lines or on network errors; match the exact status or use guard wait"
 
 [checks.banned.tls_verify_off]
 enabled = true
