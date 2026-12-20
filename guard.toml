@@ -125,3 +125,13 @@ exclude = []
 enabled = true
 history = true
 exclude = []
+
+# Your own details (real IPs, home path, usernames), listed in ~/.config/repo-guard/personal.toml, never here.
+[personal]
+enabled = true
+exclude = []
+
+# Notebooks committed with outputs (printed rows, plots, tokens).
+[notebook_outputs]
+enabled = false
+exclude = []
