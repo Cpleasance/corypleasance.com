@@ -118,3 +118,10 @@ swallowed_error = true
 unsafe_load = true
 unseeded_rng = true
 exclude = []
+
+# gitleaks (https://github.com/gitleaks/gitleaks): maintained key formats plus entropy. Needs the gitleaks binary.
+# guard check scans the tracked files; guard scan also scans history when history = true.
+[gitleaks]
+enabled = true
+history = true
+exclude = []
