@@ -46,3 +46,66 @@ target = ""
 [jobs]
 enabled = true
 dir = "~/.guard_jobs"
+
+[checks.banned.allow_pickle_true]
+enabled = true
+pattern = 'allow_pickle\s*=\s*True'
+globs = ["*.py"]
+message = "pickles run code when loaded; store arrays without them"
+
+[checks.banned.torch_load]
+enabled = true
+pattern = 'torch\.load\('
+unless = 'weights_only\s*=\s*True'
+globs = ["*.py"]
+message = "pass weights_only=True"
+
+[checks.banned.pickle_load]
+enabled = true
+pattern = '(pickle|joblib|dill)\.loads?\('
+globs = ["*.py"]
+message = "loading a pickle runs code from the file; use json, npz or safetensors"
+
+[checks.banned.unseeded_rng]
+enabled = true
+pattern = 'default_rng\(\s*\)|RandomState\(\s*\)|np\.random\.(rand|randn|randint|choice|shuffle|permutation)\('
+globs = ["*.py"]
+message = "seed it: np.random.default_rng(seed)"
+
+[checks.banned.swallowed_error]
+enabled = true
+pattern = 'except(\s+[A-Za-z_.]+)?\s*:\s*(pass|continue)\s*$'
+globs = ["*.py"]
+message = "an ignored error hides failures; handle it, log it or let it raise"
+
+[checks.banned.log_grep_watcher]
+enabled = true
+pattern = 'grep\s+-q\b.*(ALL_DONE|_DONE|DONE)'
+globs = ["*.sh"]
+message = "a stale log line can fire this early; use guard job / guard wait"
+
+[checks.banned.tls_verify_off]
+enabled = true
+pattern = 'verify\s*=\s*False'
+globs = ["*.py"]
+message = "TLS checks off"
+
+# Tracked files above a size limit.
+[checks.large_files]
+enabled = true
+max_mb = 5
+exclude = []
+
+# Commit-message rules (commit-msg hook).
+[commits]
+enabled = true
+max_subject = 72
+banned = [
+    { pattern = 'Co-Authored-By:', message = "no co-author trailer" },
+    { pattern = '\b(optimiz|analyz|initializ|normaliz|serializ|summariz|visualiz|regulariz|prioritiz|customiz|organiz|recogniz|centraliz|minimiz|maximiz)\w*|\b(color|behavior|favor|honor|labor)(s|ed|ing)?\b|\bcenter(s|ed)?\b', message = "British spelling" },
+]
+
+# Push rules (pre-push hook): block commits whose author or committer email matches.
+[push]
+enabled = true
+banned_emails = ['@gmail\.com$']
