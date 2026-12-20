@@ -109,3 +109,12 @@ banned = [
 [push]
 enabled = true
 banned_emails = ['@gmail\.com$']
+
+# Python rules read from the syntax tree (catch multi-line forms the regex rules miss). Prefer these to the
+# matching banned.* regex rules in Python projects.
+[python]
+enabled = true
+swallowed_error = true
+unsafe_load = true
+unseeded_rng = true
+exclude = []
