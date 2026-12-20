@@ -1,0 +1,48 @@
+# repo-guard settings. Every section has its own switch: guard enable/disable NAME.
+
+# Data and model outputs that must never be committed.
+[checks.data_files]
+enabled = false
+extensions = [".csv", ".parquet", ".npz", ".pkl", ".feather"]
+dirs = ["data", "out"]
+exclude = []
+
+# Personal details and keys that must never be committed.
+[checks.secrets]
+enabled = true
+patterns = [
+    '[A-Za-z0-9._%+-]+@gmail\.com',
+    'AIza[0-9A-Za-z_-]{35}',
+    'hf_[A-Za-z0-9]{30,}',
+    '(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}',
+    'ghp_[A-Za-z0-9]{30,}',
+]
+allow = []
+# Paths to skip, as globs, e.g. deliberate fake tokens in tests: ["tests/*"]
+exclude = []
+
+# Every file that code cites must exist (e.g. pre-registrations).
+[checks.cited_files]
+enabled = false
+pattern = 'prereg/[A-Za-z0-9_.-]+\.md'
+globs = ["*.py"]
+
+# Banned patterns: a line matching `pattern` fails unless it also matches `unless`.
+[checks.banned.np_load]
+enabled = false
+pattern = 'np\.load\('
+unless = 'allow_pickle=False'
+globs = ["*.py"]
+message = "pass allow_pickle=False"
+
+# guard stage: refuse uncommitted changes under `paths`, run `run`, then rsync `paths` to `target`.
+[stage]
+enabled = false
+paths = ["src", "tests"]
+run = []
+target = ""
+
+# guard job / guard wait: run-id markers, so a stale marker can never fire a watcher.
+[jobs]
+enabled = true
+dir = "~/.guard_jobs"
