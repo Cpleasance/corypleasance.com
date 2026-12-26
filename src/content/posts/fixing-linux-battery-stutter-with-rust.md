@@ -22,12 +22,12 @@ This post covers what was going on and the small Rust tools I wrote to fix it. T
 
 The machine is mostly stock, with two upgrades:
 
-| Part     | Stock                           | Mine                         |
-| :------- | :------------------------------ | :--------------------------- |
-| Screen   | 14" 1920×1080                   | 14" 2560×1440                |
-| Wi-Fi    | Intel 8265 (Wi-Fi 5)            | Intel AX200 (Wi-Fi 6)        |
-| CPU      | i7-7600U, 2 cores, Intel HD 620 | same                         |
-| Memory   | 16 GB LPDDR3, shared with GPU   | same                         |
+| Part   | Stock                           | Mine                  |
+| :----- | :------------------------------ | :-------------------- |
+| Screen | 14" 1920×1080                   | 14" 2560×1440         |
+| Wi-Fi  | Intel 8265 (Wi-Fi 5)            | Intel AX200 (Wi-Fi 6) |
+| CPU    | i7-7600U, 2 cores, Intel HD 620 | same                  |
+| Memory | 16 GB LPDDR3, shared with GPU   | same                  |
 
 The screen upgrade means 78% more pixels for the integrated GPU to draw, and that GPU shares memory and a power budget with two CPU cores. My guess is that the stock screen would have hidden the problem. At 1440p there's no slack.
 
