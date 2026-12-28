@@ -50,12 +50,13 @@ const work = [
     cta: "Write-up →",
   },
   {
-    label: "Kaggle · Gemma 4 paper track",
-    title: "It Shouldn't Matter What Task Is Given",
-    blurb: "A held-out task pool and a pre-flight suite for evaluating agents.",
-    href: "https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/writeups/new-writeup-1794239936181",
+    label: "Kaggle · Agent Evaluation",
+    title: "Picking Finals Under Noise: Gemma 4 Agent",
+    blurb:
+      "Measuring how noisy the leaderboard was, and the final pick that ignored it.",
+    href: "/posts/gemma-4-agent-leaderboard-noise",
     tags: ["LLM Evaluation", "Benchmarking", "Python"],
-    cta: "Kaggle Write-up ↗",
+    cta: "Write-up →",
   },
 ];
 ---
@@ -99,27 +100,6 @@ const work = [
       </p>
     </section>
 
-    {homePosts.length > 0 && (
-      <section id="posts" class="border-border mt-12 border-t pt-10">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xl font-semibold tracking-wide">Recent Posts</h2>
-          {sortedPosts.length > homePosts.length && (
-            <a
-              class={`${link} text-sm`}
-              href={getRelativeLocaleUrl(locale, "posts")}
-            >
-              All posts ({sortedPosts.length}) →
-            </a>
-          )}
-        </div>
-        <ul class="mt-4 space-y-4">
-          {homePosts.map(data => (
-            <Card variant="h3" {...data} />
-          ))}
-        </ul>
-      </section>
-    )}
-
     <section id="work" class="border-border mt-12 border-t pt-10">
       <h2 class="text-xl font-semibold tracking-wide">Selected work</h2>
       <ul class="mt-4 grid gap-4 sm:grid-cols-2">
@@ -162,6 +142,27 @@ const work = [
         </a>
       </p>
     </section>
+
+    {homePosts.length > 0 && (
+      <section id="posts" class="border-border mt-12 border-t pt-10">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-semibold tracking-wide">Recent Posts</h2>
+          {sortedPosts.length > homePosts.length && (
+            <a
+              class={`${link} text-sm`}
+              href={getRelativeLocaleUrl(locale, "posts")}
+            >
+              All posts ({sortedPosts.length}) →
+            </a>
+          )}
+        </div>
+        <ul class="mt-4 space-y-4">
+          {homePosts.map(data => (
+            <Card variant="h3" {...data} />
+          ))}
+        </ul>
+      </section>
+    )}
   </main>
   <Footer />
 </Layout>
