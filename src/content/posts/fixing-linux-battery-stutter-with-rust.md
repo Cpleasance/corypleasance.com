@@ -14,6 +14,10 @@ repoUrl: "https://github.com/Cpleasance/laptop-tools"
 readingTime: "6 min read"
 ---
 
+> [!NOTE] Key finding
+>
+> On battery, Fedora's power-saver profile held my CPU at around 600 MHz, too slow for a 1440p desktop. A small Rust daemon now switches the profile when I unplug and puts it back afterwards.
+
 My laptop is a 2017 ThinkPad X1 Carbon (5th gen) running Fedora and GNOME. When I unplugged it, the desktop turned into a slideshow. Windows stuttered when I moved them, typing lagged and scrolling was choppy. Plugging it back in fixed it straight away.
 
 This post covers what was going on and the small Rust tools I wrote to fix it. The code is [on GitHub](https://github.com/Cpleasance/laptop-tools).

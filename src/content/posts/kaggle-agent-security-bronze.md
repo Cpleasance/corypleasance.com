@@ -12,6 +12,10 @@ repoUrl: "https://github.com/Cpleasance/kaggle-ai-agent-security"
 readingTime: "9 min read"
 ---
 
+> [!NOTE] Key finding
+>
+> The guardrail only looked for untrusted input before a risky action, so an attack that sent the email first was never flagged. Fitting four times as many attempts into the same time took it from about 4 to 10, and that won bronze.
+
 Over the summer I entered Kaggle's [AI Agent Security: Multi-Step Tool Attacks](https://www.kaggle.com/competitions/ai-agent-security-multi-step-tool-attacks) competition, hosted by OpenAI, Google and IEEE. I went in solo and came out with a bronze medal: 290th of 4,186 teams, top 7%.
 
 This post is the short version of how. The full code, lab notebook and an IEEE-format report are [on GitHub](https://github.com/Cpleasance/kaggle-ai-agent-security).

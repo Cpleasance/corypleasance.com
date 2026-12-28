@@ -12,6 +12,10 @@ repoUrl: "https://github.com/Cpleasance/hull-tactical-market-prediction"
 readingTime: "9 min read"
 ---
 
+> [!NOTE] Key finding
+>
+> A small, heavily regularised model finished top 13% and beat my estimate of just holding the index at all six reruns. It did that despite a bug that left many of its features constant when it ran live, so I don't read too much into it.
+
 Last winter I entered Kaggle's [Hull Tactical Market Prediction](https://www.kaggle.com/competitions/hull-tactical-market-prediction) competition. I went in solo and finished 479th of 3,677 teams, top 13%.
 
 That's a decent result, but this competition was different from my others. You lock your model in December and then wait six months while it trades the real market. So this post is less "here's the trick" and more an honest look at what I did well, what I got lucky on, and what I'd change.

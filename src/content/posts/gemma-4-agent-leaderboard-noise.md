@@ -11,6 +11,10 @@ tags:
 readingTime: "8 min read"
 ---
 
+> [!NOTE] Key finding
+>
+> My scores moved by about two tasks (±0.035) through luck alone, so a one-task lead meant nothing. I still picked my final on a one-task lead, and it scored 0.12 while three of my other submissions scored 0.17, level with the last bronze place.
+
 This autumn I entered Kaggle's [Gemma 4 Developer Agent](https://www.kaggle.com/competitions/gemma-4-developer-agent) competition, hosted by Google DeepMind. I went in solo, built a coding agent, and wrote a [paper-track entry](https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/writeups/new-writeup-1794239936181) on how to evaluate agents honestly when the leaderboard is noisy.
 
 The final rank was 5,012th of 7,238, and that number hides most of the story. Three of my submissions scored 0.17 on the private leaderboard, the same score as the last bronze place. The one I picked as my final scored 0.12.
