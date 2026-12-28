@@ -117,7 +117,7 @@ The submissions that held up were the ones with steady evidence. v12 scored 0.18
 
 My noise measurement was right. I just didn't use it for the last choice, and the highest score turned out to be the luckiest one.
 
-I'm in Kaggle's [Name That LLM](https://www.kaggle.com/competitions/name-that-llm) competition now, which closes on 13 January. Its organisers say the public and private leaderboards use different mixes of models, so the same trap is there. This time I'm picking on cross-validation, not on the public score.
+I'm in Kaggle's [Name That LLM](https://www.kaggle.com/competitions/name-that-llm) competition now, which closes on 14 January. Its organisers say the public and private leaderboards use different mixes of models, so the same trap is there. This time I'm picking on cross-validation, not on the public score.
 
 ## Sources
 
