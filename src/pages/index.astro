@@ -14,13 +14,10 @@ const locale = Astro.currentLocale ?? config.site.lang;
 
 const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
-// Newest first, same order as the Posts page.
-const homePosts = sortedPosts.slice(0, postsConfig.perIndex);
 const homePath = getRelativeLocaleUrl(locale, "");
 
 const link = "hover:text-accent underline decoration-dashed underline-offset-4";
 
-// The bronze-medal project already has a post, so it isn't repeated here.
 const work = [
   {
     label: "Kaggle · AI Security",
@@ -49,16 +46,12 @@ const work = [
     tags: ["Time Series", "XGBoost", "Python"],
     cta: "Write-up →",
   },
-  {
-    label: "Kaggle · Agent Evaluation",
-    title: "Picking Finals Under Noise: Gemma 4 Agent",
-    blurb:
-      "Measuring how noisy the leaderboard was, and the final pick that ignored it.",
-    href: "/posts/gemma-4-agent-leaderboard-noise",
-    tags: ["LLM Evaluation", "Benchmarking", "Python"],
-    cta: "Write-up →",
-  },
 ];
+
+// Newest first, leaving out posts already shown under Selected work.
+const homePosts = sortedPosts
+  .filter(post => !work.some(item => item.href === `/posts/${post.id}`))
+  .slice(0, postsConfig.perIndex);
 ---
 
 <Layout>
@@ -102,7 +95,7 @@ const work = [
 
     <section id="work" class="border-border mt-12 border-t pt-10">
       <h2 class="text-xl font-semibold tracking-wide">Selected work</h2>
-      <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+      <ul class="mt-4 space-y-4">
         {work.map(item => (
           <li>
             <a
@@ -114,8 +107,8 @@ const work = [
               class="border-border hover:border-accent group flex h-full flex-col justify-between rounded-lg border p-4 transition-colors"
             >
               <div>
-                <div class="flex items-center justify-between text-xs opacity-70">
-                  <span>{item.label}</span>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="opacity-80">{item.label}</span>
                   <span class="text-accent font-mono transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     {item.cta}
                   </span>
@@ -127,7 +120,7 @@ const work = [
               </div>
               <ul class="mt-4 flex flex-wrap gap-1.5 pt-2">
                 {item.tags.map(tag => (
-                  <li class="border-border bg-muted/40 rounded px-1.5 py-0.5 font-mono text-[11px] opacity-70">
+                  <li class="border-border bg-muted/40 rounded px-1.5 py-0.5 font-mono text-xs opacity-80">
                     {tag}
                   </li>
                 ))}

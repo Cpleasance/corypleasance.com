@@ -14,7 +14,7 @@ export default defineAstroPaperConfig({
   },
   posts: {
     perPage: 4,
-    perIndex: 4,
+    perIndex: 2,
   },
   features: {
     lightAndDarkMode: true,
