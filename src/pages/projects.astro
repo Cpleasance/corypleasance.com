@@ -4,6 +4,7 @@ import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Footer from "@/components/Footer.astro";
 import config from "@/config";
+import type { ImageMetadata } from "astro";
 
 type Project = {
   label: string;
@@ -14,7 +15,30 @@ type Project = {
   links?: { text: string; href: string }[];
 };
 
-const securityProjects: Project[] = [
+const research: Project[] = [
+  {
+    label: "University of Stirling",
+    result: "Paper in progress",
+    title: "LLM Security Research",
+    blurb:
+      "Designed and built an automated system that tests how robust LLMs are under adversarial conditions. Co-authoring the research paper.",
+  },
+  {
+    label: "Kaggle · Gemma 4 Paper Track",
+    title: "It Shouldn't Matter What Task Is Given",
+    blurb:
+      "A held-out task pool and a pre-flight evaluation suite for measuring whether agent benchmark results generalize across diverse prompt formulations.",
+    links: [
+      {
+        text: "Write-up",
+        href: "https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/writeups/new-writeup-1794239936181",
+      },
+      {
+        text: "Competition",
+        href: "https://www.kaggle.com/competitions/gemma-4-developer-agent-paper",
+      },
+    ],
+  },
   {
     label: "Kaggle · AI Security",
     result: "Bronze Medal · Top 7% (290/4,186)",
@@ -36,54 +60,9 @@ const securityProjects: Project[] = [
       },
     ],
   },
-  {
-    label: "Kaggle · Gemma 4 Paper Track",
-    title: "It Shouldn't Matter What Task Is Given",
-    blurb:
-      "A held-out task pool and a pre-flight evaluation suite for measuring whether agent benchmark results generalize across diverse prompt formulations.",
-    links: [
-      {
-        text: "Write-up",
-        href: "https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/writeups/new-writeup-1794239936181",
-      },
-      {
-        text: "Competition",
-        href: "https://www.kaggle.com/competitions/gemma-4-developer-agent-paper",
-      },
-    ],
-  },
 ];
 
-const mlProjects: Project[] = [
-  {
-    label: "Kaggle · Quant Finance",
-    result: "Top 13% (479/3,677)",
-    title: "Hull Tactical Market Prediction",
-    blurb:
-      "Forecasting the S&P 500 with a small, heavily regularised XGBoost and a leveraged allocation rule, validated with purged walk-forward cross-validation.",
-    links: [
-      { text: "Write-up", href: "/posts/hull-tactical-market-prediction" },
-      {
-        text: "Code",
-        href: "https://github.com/Cpleasance/hull-tactical-market-prediction",
-      },
-      {
-        text: "Competition",
-        href: "https://www.kaggle.com/competitions/hull-tactical-market-prediction",
-      },
-    ],
-  },
-  {
-    label: "Numerai · Quant Tournament",
-    result: "Live Tournament",
-    title: "Numerai Classic",
-    blurb:
-      "Competing as CPLEASANCE with a regularized LightGBM ensemble and era-aware cross-validation, trained on a local dual-RTX 3060 workstation.",
-    links: [{ text: "Profile", href: "https://numer.ai/~cpleasance" }],
-  },
-];
-
-const aiProjects: Project[] = [
+const tools: Project[] = [
   {
     label: "Python · MCP Server",
     result: "PyPI Package",
@@ -112,9 +91,6 @@ const aiProjects: Project[] = [
       },
     ],
   },
-];
-
-const systemsProjects: Project[] = [
   {
     label: "Rust · Desktop App & CLI",
     title: "WakeWorkstation",
@@ -149,42 +125,73 @@ const systemsProjects: Project[] = [
   },
 ];
 
-const groups = [
+const ml: Project[] = [
   {
-    id: "security",
-    heading: "AI Security & Evaluation",
-    description:
-      "Attacking agent guardrails and measuring whether agent evaluations hold up.",
-    items: securityProjects,
+    label: "Kaggle · Quant Finance",
+    result: "Top 13% (479/3,677)",
+    title: "Hull Tactical Market Prediction",
+    blurb:
+      "Forecasting the S&P 500 with a small, heavily regularised XGBoost and a leveraged allocation rule, validated with purged walk-forward cross-validation.",
+    links: [
+      { text: "Write-up", href: "/posts/hull-tactical-market-prediction" },
+      {
+        text: "Code",
+        href: "https://github.com/Cpleasance/hull-tactical-market-prediction",
+      },
+      {
+        text: "Competition",
+        href: "https://www.kaggle.com/competitions/hull-tactical-market-prediction",
+      },
+    ],
   },
   {
-    id: "agents",
-    heading: "AI Agents & Developer Tools",
-    description:
-      "Published Model Context Protocol servers, rate-limit budget guards, and developer bridges.",
-    items: aiProjects,
-  },
-  {
-    id: "ml",
-    heading: "Machine Learning & Quant",
-    description:
-      "Market forecasting competitions, validated with time-aware cross-validation.",
-    items: mlProjects,
-  },
-  {
-    id: "systems",
-    heading: "Systems & Linux Engineering",
-    description:
-      "Daemons, low-level Rust CLI utilities, power management, and bare-metal OS experiments.",
-    items: systemsProjects,
+    label: "Numerai · Quant Tournament",
+    result: "Live Tournament",
+    title: "Numerai Classic",
+    blurb:
+      "Competing as CPLEASANCE with a regularized LightGBM ensemble and era-aware cross-validation, trained on a local dual-RTX 3060 workstation.",
+    links: [{ text: "Profile", href: "https://numer.ai/~cpleasance" }],
   },
 ];
+
+// A section shows its picture once the file is there: src/assets/images/projects/<id>.png,
+// square pixel art with a clear background. Until then the heading stands alone.
+const art = import.meta.glob<{ default: ImageMetadata }>(
+  "@/assets/images/projects/*.png",
+  { eager: true }
+);
+const picture = (id: string) =>
+  Object.entries(art).find(([path]) => path.endsWith(`/${id}.png`))?.[1].default
+    .src;
+
+const groups = [
+  {
+    id: "ai-research",
+    heading: "AI Research & Security",
+    description:
+      "Red-teaming language models, attacking agent guardrails and measuring whether agent evaluations hold up.",
+    items: research,
+  },
+  {
+    id: "developer-tools",
+    heading: "Developer Tools & Systems",
+    description: "Published MCP servers, Rust tools and a bare-metal OS.",
+    items: tools,
+  },
+  {
+    id: "applied-ml",
+    heading: "Applied ML & Quant",
+    description:
+      "Market forecasting competitions, validated with time-aware cross-validation.",
+    items: ml,
+  },
+].map(g => ({ ...g, picture: picture(g.id) }));
 ---
 
 <Layout
   title={`Projects | ${config.site.title}`}
   ogImage="/og/projects.png"
-  description="AI security, agent tooling, machine learning competitions, and systems projects by Cory Pleasance."
+  description="AI research, developer tools, machine learning competitions and systems projects by Cory Pleasance."
 >
   <Header />
 
@@ -194,8 +201,8 @@ const groups = [
     <div class="space-y-2">
       <h1 class="text-3xl font-bold sm:text-4xl">Projects</h1>
       <p class="text-sm opacity-75 sm:text-base">
-        AI security work first, then agent tooling, machine learning
-        competitions, and systems projects.
+        AI research and security first, then developer tools, systems and
+        applied machine learning.
       </p>
     </div>
 
@@ -203,9 +210,21 @@ const groups = [
     <div class="mt-8 space-y-12">
       {groups.map(g => (
         <section id={g.id} class="space-y-4">
-          <div class="space-y-1">
-            <h2 class="text-xl font-semibold tracking-wide">{g.heading}</h2>
-            <p class="text-xs opacity-70 sm:text-sm">{g.description}</p>
+          <div class="flex items-center gap-4">
+            {g.picture && (
+              <img
+                src={g.picture}
+                alt=""
+                width="64"
+                height="64"
+                class="size-12 shrink-0 sm:size-16"
+                style="image-rendering: pixelated"
+              />
+            )}
+            <div class="space-y-1">
+              <h2 class="text-xl font-semibold tracking-wide">{g.heading}</h2>
+              <p class="text-xs opacity-80 sm:text-sm">{g.description}</p>
+            </div>
           </div>
 
           <ul class="grid gap-4 sm:grid-cols-2">
