@@ -16,6 +16,7 @@ import {
   transformerNotationHighlight,
   transformerNotationWordHighlight,
 } from "@shikijs/transformers";
+import nightOwl from "@shikijs/themes/night-owl";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
 import {
@@ -23,6 +24,11 @@ import {
   rehypeInlineToc,
 } from "./src/utils/rehypeInlineToc";
 import config from "./astro-paper.config";
+
+// night-owl with lighter comments: its own are too faint on its background.
+const nightOwlReadable = JSON.parse(
+  JSON.stringify(nightOwl).replaceAll("#637777", "#8fa3a3")
+);
 
 export default defineConfig({
   site: config.site.url,
@@ -56,7 +62,7 @@ export default defineConfig({
       ],
     }),
     shikiConfig: {
-      themes: { light: "min-light", dark: "night-owl" },
+      themes: { light: "github-light-default", dark: nightOwlReadable },
       defaultColor: false,
       wrap: false,
       transformers: [

@@ -37,3 +37,25 @@
 :target {
   scroll-margin-block: 1rem;
 }
+
+/* Key-finding box: a heading with enough contrast in both themes, and the same airy lines as the article. */
+:root {
+  --callout-note-color-light: #0654ae;
+  --callout-note-color-dark: #0654ae;
+}
+[data-theme="dark"] {
+  --callout-note-color-light: #62aaff;
+  --callout-note-color-dark: #62aaff;
+}
+.callout {
+  line-height: 1.65;
+}
+
+/* Phones: long code lines wrap instead of running off the side. */
+@media (width < 40rem) {
+  .app-prose .astro-code {
+    font-size: 0.8125rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

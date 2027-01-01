@@ -45,11 +45,11 @@ The final model was deliberately small. Out of 94 raw features I built lags (1, 
 ```python
 "xgboost": {
     "n_estimators": 100,
-    "max_depth": 3,          # shallow trees
+    "max_depth": 3,      # shallow trees
     "min_child_weight": 10,
     "gamma": 0.5,
     "reg_alpha": 1.0,
-    "reg_lambda": 10.0,      # heavy L2
+    "reg_lambda": 10.0,  # heavy L2
     "subsample": 0.7,
     "colsample_bytree": 0.7,
 }
