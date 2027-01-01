@@ -16,19 +16,11 @@ type Job = {
 };
 
 type Certification = {
-  category: "ai" | "ml" | "data" | "swe";
   issuer: string;
   name: string;
   date: string;
   credentialId?: string;
   skills?: string[];
-};
-
-type VolunteerRole = {
-  role: string;
-  org: string;
-  when: string;
-  note?: string;
 };
 
 const experience: Job[] = [
@@ -73,117 +65,95 @@ const experience: Job[] = [
   },
 ];
 
-const volunteering: VolunteerRole[] = [
+const representation = [
   {
-    role: "Course Representative for Computer Science Year 2",
-    org: "University of Stirling",
+    role: "Elected Computer Science course representative in Year 2, speaking for 80+ students",
     when: "Nov 2025 – May 2026",
-    note: "Elected student voice for Year 2 Computer Science cohort, liaising between students and faculty leadership.",
   },
   {
-    role: "Module Representative for Data Science Year 1",
-    org: "University of Stirling",
-    when: "Jan 2025 – May 2025",
-  },
-  {
-    role: "Module Representative for Computer Science Year 1",
-    org: "University of Stirling",
+    role: "Module representative for Data Science and Computer Science in Year 1",
     when: "Jan 2025 – May 2025",
   },
 ];
 
 const certifications: Certification[] = [
   {
-    category: "ai",
     issuer: "Anthropic",
     name: "Model Context Protocol: Advanced Topics",
     date: "Jul 2026",
     credentialId: "z5yvrzigc6fz",
   },
   {
-    category: "ai",
     issuer: "Anthropic",
     name: "Building with the Claude API",
     date: "Jan 2026",
     credentialId: "ybhb3qhijdem",
   },
   {
-    category: "swe",
     issuer: "OpenEDG Python Institute",
     name: "Programming with Python Professional Certificate",
     date: "Nov 2025",
     skills: ["OOP"],
   },
   {
-    category: "data",
     issuer: "Google",
     name: "Foundations of Data Science",
     date: "Jul 2025",
     credentialId: "PHWCK9ZC50KZ",
   },
   {
-    category: "ml",
     issuer: "IBM",
     name: "Advanced Deep Learning Specialist",
     date: "Jul 2025",
   },
   {
-    category: "ml",
     issuer: "IBM",
     name: "Deep Learning with Keras and Tensorflow",
     date: "Jul 2025",
     credentialId: "7BHSH0NE1HBW",
   },
   {
-    category: "ai",
     issuer: "IBM",
     name: "Introduction to Deep Learning & Neural Networks with Keras",
     date: "Jun 2025",
     credentialId: "CW0FNKE9DQRX",
   },
   {
-    category: "ml",
     issuer: "IBM",
     name: "Machine Learning with Python",
     date: "Jun 2025",
     credentialId: "ZI3V561WS8Y2",
   },
   {
-    category: "ml",
     issuer: "Anaconda",
     name: "Anaconda Python for Data Science Professional Certificate",
     date: "Apr 2025",
     skills: ["Data Analysis"],
   },
   {
-    category: "data",
     issuer: "Wolfram",
     name: "Statistics Foundations Professional Certificate",
     date: "Jan 2025",
     skills: ["Wolfram Language"],
   },
   {
-    category: "ai",
     issuer: "Microsoft & LinkedIn",
     name: "Build Your Generative AI Productivity Skills",
     date: "Dec 2024",
   },
   {
-    category: "swe",
     issuer: "LinkedIn",
     name: "Practical GitHub Actions",
     date: "Dec 2024",
     skills: ["GitHub Actions"],
   },
   {
-    category: "swe",
     issuer: "LinkedIn",
     name: "Learning Docker",
     date: "Dec 2024",
     skills: ["Docker"],
   },
   {
-    category: "swe",
     issuer: "OpenEDG Python Institute",
     name: "PCEP – Certified Entry-Level Python Programmer",
     date: "Jan 2024",
@@ -252,7 +222,7 @@ const tools = [
 <Layout
   title={`Experience | ${config.site.title}`}
   ogImage="/og/experience.png"
-  description="Work experience, research, academic representation, technical tools, and verified certifications: Cory Pleasance."
+  description="Work experience, research, education, technical tools and certifications: Cory Pleasance."
 >
   <Header />
 
@@ -262,8 +232,7 @@ const tools = [
     <div class="space-y-2">
       <h1 class="text-3xl font-bold sm:text-4xl">Experience</h1>
       <p class="text-sm opacity-75 sm:text-base">
-        Industry internships, academic roles, research projects, and technical
-        skills.
+        Work, research, education and certificates.
       </p>
     </div>
 
@@ -281,13 +250,13 @@ const tools = [
                   {e.when}
                 </span>
                 {e.location && (
-                  <span class="text-xs opacity-60 font-mono">
+                  <span class="text-xs opacity-75 font-mono">
                     · {e.location}
                   </span>
                 )}
               </div>
               {e.tag && (
-                <span class="border border-accent/30 bg-accent/15 text-accent rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold">
+                <span class="border border-accent/30 bg-accent/15 text-accent-strong rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold">
                   {e.tag}
                 </span>
               )}
@@ -314,233 +283,117 @@ const tools = [
       ))}
     </div>
 
-    <!-- Academic Representation & Volunteering -->
-    <section id="volunteering" class="border-border mt-14 border-t pt-10">
-      <div class="space-y-1">
-        <h2 class="text-xl font-semibold tracking-wide">
-          Academic Representation & Volunteering
-        </h2>
-        <p class="text-sm opacity-75">
-          Elected student representation and academic cohort advocacy at the
-          University of Stirling.
+    <section id="education" class="border-border mt-14 border-t pt-10">
+      <h2 class="text-xl font-semibold tracking-wide">Education</h2>
+      <div class="border-border/80 bg-muted/20 mt-6 rounded-xl border p-5 shadow-xs">
+        <p class="text-accent font-mono text-xs font-semibold sm:text-sm">
+          Sep 2024 – Jun 2028
         </p>
-      </div>
-
-      <div class="mt-6 space-y-4">
-        {volunteering.map(v => (
-          <div class="border-border/80 bg-muted/20 hover:bg-muted/30 rounded-xl border p-5 transition-all shadow-xs">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-accent font-mono text-xs font-semibold sm:text-sm">
-                {v.when}
-              </span>
-              <span class="border border-border/70 bg-muted/40 text-foreground/80 rounded-md px-2 py-0.5 font-mono text-xs">
-                {v.org}
-              </span>
-            </div>
-            <h3 class="mt-2 text-base sm:text-lg font-semibold text-foreground">
-              {v.role}
-            </h3>
-            {v.note && (
-              <p class="mt-2 text-sm leading-relaxed opacity-75 border-t border-border/50 pt-2">
-                {v.note}
-              </p>
-            )}
-          </div>
-        ))}
+        <h3 class="mt-2 text-base font-semibold sm:text-lg">
+          BSc Data Science and Artificial Intelligence
+        </h3>
+        <p class="mt-0.5 text-sm font-medium opacity-80">
+          University of Stirling
+        </p>
+        <p class="border-border/50 mt-3 border-t pt-2.5 text-sm leading-relaxed opacity-80">
+          On track for a First: I finished Year 2 with an 82.2% average.
+        </p>
+        <ul class="mt-3 list-disc space-y-1.5 ps-5 text-sm leading-relaxed marker:text-accent">
+          {representation.map(r => (
+            <li>
+              <span class="opacity-80">{r.role}</span>{" "}
+              <span class="font-mono text-xs opacity-75">· {r.when}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
 
-    <!-- Tools Section -->
-    <section id="tools" class="border-border mt-14 border-t pt-10">
-      <h2 class="text-xl font-semibold tracking-wide">Tools & Technologies</h2>
-      <div class="mt-6 grid gap-4 sm:grid-cols-3">
-        {tools.map(t => (
-          <div class="border-border/80 bg-muted/20 rounded-xl border p-5 flex flex-col justify-between">
-            <div>
-              <h3 class="text-accent font-mono text-xs uppercase tracking-wider font-semibold border-b border-border/50 pb-2">
-                {t.group}
-              </h3>
-              <div class="mt-3 flex flex-wrap gap-1.5">
-                {t.items.map(i => (
-                  <span class="border-border bg-background/80 hover:border-accent/50 rounded-md border px-2 py-1 font-mono text-xs transition-colors">
-                    {i}
-                  </span>
-                ))}
+    <section id="tools" class="mt-14">
+      <details class="group border-border/80 bg-muted/20 hover:border-accent/60 rounded-xl border p-4 transition-colors">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-2 select-none">
+          <h2 class="text-lg font-semibold tracking-wide">
+            Tools & Technologies
+          </h2>
+          <span class="text-accent-strong flex items-center gap-1 font-mono text-xs">
+            <span class="group-open:hidden">Show</span>
+            <span class="hidden group-open:inline">Hide</span>
+            <span class="transition-transform duration-200 group-open:rotate-180">
+              ▾
+            </span>
+          </span>
+        </summary>
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          {tools.map(t => (
+            <div class="border-border/80 bg-muted/20 rounded-xl border p-5 flex flex-col justify-between">
+              <div>
+                <h3 class="text-accent font-mono text-xs uppercase tracking-wider font-semibold border-b border-border/50 pb-2">
+                  {t.group}
+                </h3>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  {t.items.map(i => (
+                    <span class="border-border bg-background/80 hover:border-accent/50 rounded-md border px-2 py-1 font-mono text-xs transition-colors">
+                      {i}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      </details>
     </section>
 
-    <!-- Licenses & Certifications Section -->
-    <section id="certifications" class="border-border mt-14 border-t pt-10">
-      <div class="space-y-1">
-        <h2 class="text-xl font-semibold tracking-wide">
-          Licenses & Certifications
-        </h2>
-        <p class="text-sm opacity-75">
-          Verified professional certifications across artificial intelligence,
-          machine learning, and software systems.
-        </p>
-      </div>
-
-      <!-- Filter Chips with Pre-Filtering Support -->
-      <div class="mt-6 flex flex-wrap items-center gap-2 border-b border-border/80 pb-4">
-        <button
-          class="cert-chip rounded-lg border border-accent bg-accent px-3 py-1 font-mono text-xs font-semibold text-background transition-all hover:opacity-90"
-          data-cert-filter="all"
-          aria-pressed="true"
-        >
-          All ({certifications.length})
-        </button>
-        <button
-          class="cert-chip rounded-lg border border-border bg-muted/30 px-3 py-1 font-mono text-xs font-semibold text-foreground/85 transition-all hover:border-accent hover:text-accent"
-          data-cert-filter="ai"
-          aria-pressed="false"
-        >
-          AI & LLMs ({certifications.filter(c => c.category === "ai").length})
-        </button>
-        <button
-          class="cert-chip rounded-lg border border-border bg-muted/30 px-3 py-1 font-mono text-xs font-semibold text-foreground/85 transition-all hover:border-accent hover:text-accent"
-          data-cert-filter="ml"
-          aria-pressed="false"
-        >
-          Deep Learning & ML (
-          {certifications.filter(c => c.category === "ml").length})
-        </button>
-        <button
-          class="cert-chip rounded-lg border border-border bg-muted/30 px-3 py-1 font-mono text-xs font-semibold text-foreground/85 transition-all hover:border-accent hover:text-accent"
-          data-cert-filter="data"
-          aria-pressed="false"
-        >
-          Data Science (
-          {certifications.filter(c => c.category === "data").length})
-        </button>
-        <button
-          class="cert-chip rounded-lg border border-border bg-muted/30 px-3 py-1 font-mono text-xs font-semibold text-foreground/85 transition-all hover:border-accent hover:text-accent"
-          data-cert-filter="swe"
-          aria-pressed="false"
-        >
-          Systems & Python (
-          {certifications.filter(c => c.category === "swe").length})
-        </button>
-      </div>
-
-      <div class="mt-6 grid gap-3 sm:grid-cols-2">
-        {certifications.map(c => (
-          <div
-            class="cert-card border-border/80 bg-muted/20 hover:border-accent hover:bg-muted/30 hover:-translate-y-0.5 rounded-xl border p-4 flex flex-col justify-between transition-all duration-200 shadow-xs hover:shadow-md"
-            data-category={c.category}
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-mono font-semibold text-accent uppercase tracking-wider">
-                  {c.issuer}
-                </span>
-                <span class="text-xs font-mono opacity-60">{c.date}</span>
+    <section id="certifications" class="mt-4">
+      <details class="group border-border/80 bg-muted/20 hover:border-accent/60 rounded-xl border p-4 transition-colors">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-2 select-none">
+          <h2 class="text-lg font-semibold tracking-wide">
+            Licenses & Certifications ({certifications.length})
+          </h2>
+          <span class="text-accent-strong flex items-center gap-1 font-mono text-xs">
+            <span class="group-open:hidden">Show</span>
+            <span class="hidden group-open:inline">Hide</span>
+            <span class="transition-transform duration-200 group-open:rotate-180">
+              ▾
+            </span>
+          </span>
+        </summary>
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          {certifications.map(c => (
+            <div class="border-border/80 bg-muted/20 hover:border-accent hover:bg-muted/30 hover:-translate-y-0.5 rounded-xl border p-4 flex flex-col justify-between transition-all duration-200 shadow-xs hover:shadow-md">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-mono font-semibold text-accent uppercase tracking-wider">
+                    {c.issuer}
+                  </span>
+                  <span class="text-xs font-mono opacity-75">{c.date}</span>
+                </div>
+                <h3 class="text-sm font-semibold mt-1 leading-snug text-foreground">
+                  {c.name}
+                </h3>
               </div>
-              <h3 class="text-sm font-semibold mt-1 leading-snug text-foreground">
-                {c.name}
-              </h3>
+
+              {(c.credentialId || (c.skills && c.skills.length > 0)) && (
+                <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-border/40 pt-2 text-xs font-mono">
+                  {c.credentialId && (
+                    <span class="text-xs opacity-80">
+                      ID:{" "}
+                      <code class="text-foreground/90">{c.credentialId}</code>
+                    </span>
+                  )}
+                  {c.skills?.map(skill => (
+                    <span class="rounded bg-muted/50 border border-border/60 px-1.5 py-0.5 text-xs text-accent-strong">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
-
-            {(c.credentialId || (c.skills && c.skills.length > 0)) && (
-              <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-border/40 pt-2 text-xs font-mono">
-                {c.credentialId && (
-                  <span class="text-[11px] opacity-70">
-                    ID: <code class="text-foreground/90">{c.credentialId}</code>
-                  </span>
-                )}
-                {c.skills?.map(skill => (
-                  <span class="rounded bg-muted/50 border border-border/60 px-1.5 py-0.5 text-[10px] text-accent">
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      </details>
     </section>
   </main>
 
   <Footer />
 </Layout>
-
-<script>
-  function applyCertFilter(filter: string, updateUrl = false) {
-    const chips = document.querySelectorAll<HTMLButtonElement>(
-      ".cert-chip[data-cert-filter]"
-    );
-    const cards = document.querySelectorAll<HTMLElement>(".cert-card");
-
-    let targetChip = document.querySelector<HTMLButtonElement>(
-      `.cert-chip[data-cert-filter="${filter}"]`
-    );
-    if (!targetChip) {
-      filter = "all";
-      targetChip = document.querySelector<HTMLButtonElement>(
-        '.cert-chip[data-cert-filter="all"]'
-      );
-    }
-
-    chips.forEach(c => {
-      c.classList.remove("border-accent", "bg-accent", "text-background");
-      c.classList.add("border-border", "bg-muted/30", "text-foreground/85");
-      c.setAttribute("aria-pressed", "false");
-    });
-
-    if (targetChip) {
-      targetChip.classList.add("border-accent", "bg-accent", "text-background");
-      targetChip.classList.remove(
-        "border-border",
-        "bg-muted/30",
-        "text-foreground/85"
-      );
-      targetChip.setAttribute("aria-pressed", "true");
-    }
-
-    cards.forEach(card => {
-      const category = card.dataset.category;
-      if (filter === "all" || category === filter) {
-        card.classList.remove("hidden");
-      } else {
-        card.classList.add("hidden");
-      }
-    });
-
-    if (updateUrl) {
-      const pathname = window.location.pathname;
-      const newUrl = filter === "all" ? pathname : `${pathname}?cert=${filter}`;
-      window.history.replaceState({ cert: filter }, "", newUrl);
-    }
-  }
-
-  function initCertFilters() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const filterFromParam = urlParams.get("cert");
-    const initialFilter = filterFromParam || "all";
-
-    applyCertFilter(initialFilter, false);
-
-    const chips = document.querySelectorAll<HTMLButtonElement>(
-      ".cert-chip[data-cert-filter]"
-    );
-    chips.forEach(chip => {
-      chip.addEventListener("click", () => {
-        const filter = chip.dataset.certFilter || "all";
-        applyCertFilter(filter, true);
-      });
-    });
-
-    window.addEventListener("popstate", () => {
-      const currentParam =
-        new URLSearchParams(window.location.search).get("cert") || "all";
-      applyCertFilter(currentParam, false);
-    });
-  }
-
-  initCertFilters();
-  document.addEventListener("astro:after-swap", initCertFilters);
-</script>

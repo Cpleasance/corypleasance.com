@@ -19,27 +19,6 @@ const { Content } = await render(about);
 
 const link = "hover:text-accent underline decoration-dashed underline-offset-4";
 
-const now = [
-  {
-    title: "LLM red-teaming research",
-    body: "At Stirling, I designed and built an automated system for red-teaming language models and measuring how well they hold up. I'm co-authoring the paper, which is in progress.",
-  },
-  {
-    title: "Competitions",
-    body: "A bronze medal in Kaggle's AI Agent Security competition (top 7% of 4,186 teams), a paper-track entry in Kaggle's Gemma 4 agent competition, and a live model in Numerai's tournament.",
-  },
-  {
-    title: "Barclays, summer 2027",
-    body: "I'm joining Barclays UK as a Technology Developer intern, after taking part in the Barclays Discovery Programme in April 2026.",
-  },
-];
-
-const uni = [
-  "On track for a First: I finished Year 2 with an 82.2% average.",
-  "Demonstrator for Data Structures and Algorithms, and IT assistant for the university.",
-  "Was the Computer Science course representative in Year 2, speaking for 80+ students.",
-];
-
 const interests = [
   {
     title: "Running",
@@ -129,20 +108,6 @@ const visitedCountries = [
       </div>
     </section>
 
-    <section id="now" class="border-border mt-12 border-t pt-10">
-      <h2 class="text-xl font-semibold tracking-wide">What I'm working on</h2>
-      <ul class="mt-6 space-y-6">
-        {now.map(n => (
-          <li>
-            <h3 class="font-semibold text-foreground">{n.title}</h3>
-            <p class="mt-1 text-sm sm:text-base leading-relaxed opacity-80">
-              {n.body}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </section>
-
     <!-- Personal Interests / Beyond the screen -->
     <section id="interests" class="border-border mt-12 border-t pt-10">
       <h2 class="text-xl font-semibold tracking-wide">Beyond the screen</h2>
@@ -151,7 +116,7 @@ const visitedCountries = [
         {interests.map(item => (
           <div class="border-border/80 bg-muted/20 hover:border-accent hover:bg-muted/35 hover:-translate-y-0.5 rounded-xl border p-5 flex flex-col justify-between transition-all duration-200 shadow-xs hover:shadow-md">
             <div>
-              <span class="border border-border/70 bg-muted/40 text-accent font-mono text-[11px] font-semibold rounded-md px-2 py-0.5">
+              <span class="border border-border/70 bg-muted/40 text-accent-strong font-mono text-xs font-semibold rounded-md px-2 py-0.5">
                 {item.tag}
               </span>
               <h3 class="mt-2.5 font-semibold text-foreground text-base leading-snug">
@@ -192,22 +157,13 @@ const visitedCountries = [
             <div class="flex flex-wrap gap-1.5">
               {visitedCountries.map(c => (
                 <span class="rounded-md border border-border/70 bg-background/80 hover:border-accent/60 px-2 py-0.5 text-xs font-mono transition-colors">
-                  {c.name} <span class="opacity-50 text-[10px]">{c.code}</span>
+                  {c.name} <span class="opacity-75 text-xs">{c.code}</span>
                 </span>
               ))}
             </div>
           </div>
         </details>
       </div>
-    </section>
-
-    <section id="university" class="border-border mt-12 border-t pt-10">
-      <h2 class="text-xl font-semibold tracking-wide">At university</h2>
-      <ul class="mt-6 list-disc space-y-2 ps-5 marker:text-accent">
-        {uni.map(u => (
-          <li class="leading-relaxed opacity-85 text-sm sm:text-base">{u}</li>
-        ))}
-      </ul>
     </section>
 
     <section id="contact" class="border-border mt-12 border-t pt-10">
