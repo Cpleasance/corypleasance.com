@@ -6,7 +6,6 @@ import Footer from "@/components/Footer.astro";
 import config from "@/config";
 
 type Project = {
-  category: "security" | "ml" | "agents" | "systems";
   label: string;
   result?: string;
   title: string;
@@ -17,7 +16,6 @@ type Project = {
 
 const securityProjects: Project[] = [
   {
-    category: "security",
     label: "Kaggle · AI Security",
     result: "Bronze Medal · Top 7% (290/4,186)",
     title: "AI Agent Security: Multi-Step Tool Attacks",
@@ -39,7 +37,6 @@ const securityProjects: Project[] = [
     ],
   },
   {
-    category: "security",
     label: "Kaggle · Gemma 4 Paper Track",
     title: "It Shouldn't Matter What Task Is Given",
     blurb:
@@ -59,7 +56,6 @@ const securityProjects: Project[] = [
 
 const mlProjects: Project[] = [
   {
-    category: "ml",
     label: "Kaggle · Quant Finance",
     result: "Top 13% (479/3,677)",
     title: "Hull Tactical Market Prediction",
@@ -78,7 +74,6 @@ const mlProjects: Project[] = [
     ],
   },
   {
-    category: "ml",
     label: "Numerai · Quant Tournament",
     result: "Live Tournament",
     title: "Numerai Classic",
@@ -90,7 +85,6 @@ const mlProjects: Project[] = [
 
 const aiProjects: Project[] = [
   {
-    category: "agents",
     label: "Python · MCP Server",
     result: "PyPI Package",
     title: "Token Runway",
@@ -102,7 +96,6 @@ const aiProjects: Project[] = [
     ],
   },
   {
-    category: "agents",
     label: "Python · MCP Bridge",
     result: "PyPI Package",
     title: "BloxBridge MCP (Roblox Studio Bridge)",
@@ -123,7 +116,6 @@ const aiProjects: Project[] = [
 
 const systemsProjects: Project[] = [
   {
-    category: "systems",
     label: "Rust · Desktop App & CLI",
     title: "WakeWorkstation",
     blurb:
@@ -133,7 +125,6 @@ const systemsProjects: Project[] = [
     ],
   },
   {
-    category: "systems",
     label: "Rust · Linux Daemons & CLI",
     title: "Laptop tools",
     blurb:
@@ -150,7 +141,6 @@ const systemsProjects: Project[] = [
     ],
   },
   {
-    category: "systems",
     label: "x86 Assembly · C",
     title: "Custom bootloader and minimal OS",
     blurb:
@@ -159,17 +149,10 @@ const systemsProjects: Project[] = [
   },
 ];
 
-const totalProjects =
-  securityProjects.length +
-  mlProjects.length +
-  aiProjects.length +
-  systemsProjects.length;
-
 const groups = [
   {
     id: "security",
     heading: "AI Security & Evaluation",
-    count: securityProjects.length,
     description:
       "Attacking agent guardrails and measuring whether agent evaluations hold up.",
     items: securityProjects,
@@ -177,7 +160,6 @@ const groups = [
   {
     id: "agents",
     heading: "AI Agents & Developer Tools",
-    count: aiProjects.length,
     description:
       "Published Model Context Protocol servers, rate-limit budget guards, and developer bridges.",
     items: aiProjects,
@@ -185,7 +167,6 @@ const groups = [
   {
     id: "ml",
     heading: "Machine Learning & Quant",
-    count: mlProjects.length,
     description:
       "Market forecasting competitions, validated with time-aware cross-validation.",
     items: mlProjects,
@@ -193,7 +174,6 @@ const groups = [
   {
     id: "systems",
     heading: "Systems & Linux Engineering",
-    count: systemsProjects.length,
     description:
       "Daemons, low-level Rust CLI utilities, power management, and bare-metal OS experiments.",
     items: systemsProjects,
@@ -219,65 +199,18 @@ const groups = [
       </p>
     </div>
 
-    <!-- Filter Chips with Pre-Filtering Support -->
-    <div class="mt-8 flex flex-wrap items-center gap-2 border-b border-border/80 pb-6">
-      <button
-        class="chip rounded-lg border border-accent bg-accent px-3 py-1.5 font-mono text-xs font-semibold text-background transition-all hover:opacity-90"
-        data-filter="all"
-        aria-pressed="true"
-      >
-        All ({totalProjects})
-      </button>
-      <button
-        class="chip rounded-lg border border-border bg-muted/30 px-3 py-1.5 font-mono text-xs font-semibold text-foreground/85 transition-all hover:border-accent hover:text-accent"
-        data-filter="security"
-        aria-pressed="false"
-      >
-        AI Security ({securityProjects.length})
-      </button>
-      <button
-        class="chip rounded-lg border border-border bg-muted/30 px-3 py-1.5 font-mono text-xs font-semibold text-foreground/85 transition-all hover:border-accent hover:text-accent"
-        data-filter="agents"
-        aria-pressed="false"
-      >
-        AI Agents ({aiProjects.length})
-      </button>
-      <button
-        class="chip rounded-lg border border-border bg-muted/30 px-3 py-1.5 font-mono text-xs font-semibold text-foreground/85 transition-all hover:border-accent hover:text-accent"
-        data-filter="ml"
-        aria-pressed="false"
-      >
-        ML & Quant ({mlProjects.length})
-      </button>
-      <button
-        class="chip rounded-lg border border-border bg-muted/30 px-3 py-1.5 font-mono text-xs font-semibold text-foreground/85 transition-all hover:border-accent hover:text-accent"
-        data-filter="systems"
-        aria-pressed="false"
-      >
-        Systems & Linux ({systemsProjects.length})
-      </button>
-    </div>
-
     <!-- Project Sections -->
     <div class="mt-8 space-y-12">
       {groups.map(g => (
-        <section id={g.id} class="project-section space-y-4" data-group={g.id}>
+        <section id={g.id} class="space-y-4">
           <div class="space-y-1">
-            <div class="flex items-center gap-2">
-              <h2 class="text-xl font-semibold tracking-wide">{g.heading}</h2>
-              <span class="rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 font-mono text-xs opacity-75">
-                {g.count}
-              </span>
-            </div>
+            <h2 class="text-xl font-semibold tracking-wide">{g.heading}</h2>
             <p class="text-xs opacity-70 sm:text-sm">{g.description}</p>
           </div>
 
           <ul class="grid gap-4 sm:grid-cols-2">
             {g.items.map(p => (
-              <li
-                class="project-card group relative flex flex-col justify-between rounded-xl border border-border/80 bg-muted/20 p-5 shadow-xs transition-all duration-200 ease-out hover:-translate-y-1 hover:border-accent hover:bg-muted/40 hover:shadow-md"
-                data-category={p.category}
-              >
+              <li class="group relative flex flex-col justify-between rounded-xl border border-border/80 bg-muted/20 p-5 shadow-xs transition-all duration-200 ease-out hover:-translate-y-1 hover:border-accent hover:bg-muted/40 hover:shadow-md">
                 <div>
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="rounded-md border border-border/60 bg-background/80 px-2 py-0.5 font-mono text-xs text-accent">
@@ -326,91 +259,3 @@ const groups = [
 
   <Footer />
 </Layout>
-
-<script>
-  function applyFilter(filter: string, updateUrl = false) {
-    const chips =
-      document.querySelectorAll<HTMLButtonElement>(".chip[data-filter]");
-    const cards = document.querySelectorAll<HTMLElement>(".project-card");
-    const sections = document.querySelectorAll<HTMLElement>(".project-section");
-
-    // Check if target chip exists
-    let targetChip = document.querySelector<HTMLButtonElement>(
-      `.chip[data-filter="${filter}"]`
-    );
-    if (!targetChip) {
-      filter = "all";
-      targetChip = document.querySelector<HTMLButtonElement>(
-        '.chip[data-filter="all"]'
-      );
-    }
-
-    chips.forEach(c => {
-      c.classList.remove("border-accent", "bg-accent", "text-background");
-      c.classList.add("border-border", "bg-muted/30", "text-foreground/85");
-      c.setAttribute("aria-pressed", "false");
-    });
-
-    if (targetChip) {
-      targetChip.classList.add("border-accent", "bg-accent", "text-background");
-      targetChip.classList.remove(
-        "border-border",
-        "bg-muted/30",
-        "text-foreground/85"
-      );
-      targetChip.setAttribute("aria-pressed", "true");
-    }
-
-    cards.forEach(card => {
-      const category = card.dataset.category;
-      if (filter === "all" || category === filter) {
-        card.classList.remove("hidden");
-      } else {
-        card.classList.add("hidden");
-      }
-    });
-
-    sections.forEach(section => {
-      const visible = section.querySelectorAll(".project-card:not(.hidden)");
-      if (visible.length === 0) {
-        section.classList.add("hidden");
-      } else {
-        section.classList.remove("hidden");
-      }
-    });
-
-    if (updateUrl) {
-      const pathname = window.location.pathname;
-      const newUrl =
-        filter === "all" ? pathname : `${pathname}?filter=${filter}`;
-      window.history.replaceState({ filter }, "", newUrl);
-    }
-  }
-
-  function initProjectFilters() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const filterFromParam = urlParams.get("filter");
-    const filterFromHash = window.location.hash.replace("#", "");
-    const initialFilter = filterFromParam || filterFromHash || "all";
-
-    applyFilter(initialFilter, false);
-
-    const chips =
-      document.querySelectorAll<HTMLButtonElement>(".chip[data-filter]");
-    chips.forEach(chip => {
-      chip.addEventListener("click", () => {
-        const filter = chip.dataset.filter || "all";
-        applyFilter(filter, true);
-      });
-    });
-
-    window.addEventListener("popstate", () => {
-      const currentParam =
-        new URLSearchParams(window.location.search).get("filter") || "all";
-      applyFilter(currentParam, false);
-    });
-  }
-
-  initProjectFilters();
-  document.addEventListener("astro:after-swap", initProjectFilters);
-</script>

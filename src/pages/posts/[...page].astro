@@ -9,8 +9,6 @@ import Card from "@/components/Card.astro";
 import Footer from "@/components/Footer.astro";
 import Pagination from "@/components/Pagination.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
-import { getUniqueTags } from "@/utils/getUniqueTags";
-import { slugifyStr } from "@/utils/slugify";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconX from "@/assets/icons/IconX.svg";
 import { useTranslations } from "@/i18n";
@@ -23,28 +21,6 @@ export const getStaticPaths = (async ({ paginate }) => {
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
-
-const allPublishedPosts = await getCollection(
-  "posts",
-  ({ data }) => !data.draft
-);
-const sortedPosts = getSortedPosts(allPublishedPosts);
-
-// Compute tag counts across all published posts
-const tagCounts = new Map<string, number>();
-sortedPosts.forEach(post => {
-  post.data.tags?.forEach(t => {
-    const slug = slugifyStr(t);
-    tagCounts.set(slug, (tagCounts.get(slug) ?? 0) + 1);
-  });
-});
-
-const uniqueTags = getUniqueTags(sortedPosts)
-  .map(t => ({
-    ...t,
-    count: tagCounts.get(t.tag) ?? 1,
-  }))
-  .sort((a, b) => b.count - a.count || a.tagName.localeCompare(b.tagName));
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
@@ -65,7 +41,7 @@ const t = useTranslations(locale);
         type="search"
         id="post-search"
         class="w-full rounded-lg border border-border bg-muted/20 py-2.5 pr-9 pl-10 text-sm placeholder:text-muted-foreground/60 transition-colors focus:border-accent focus:bg-background focus:outline-hidden"
-        placeholder="Search posts by title, tag, or topic... (/ or Ctrl+K)"
+        placeholder="Search posts"
         autocomplete="off"
         spellcheck="false"
       />
@@ -79,31 +55,16 @@ const t = useTranslations(locale);
       </button>
     </div>
 
-    <!-- Tag Sorting Pills -->
-    <div class="mt-4 flex flex-wrap items-center gap-2 border-b border-border/80 pb-6">
-      <button
-        class="post-chip rounded-lg border border-accent bg-accent px-3 py-1.5 font-mono text-xs font-semibold text-background transition-all hover:opacity-90"
-        data-filter="all"
-        aria-pressed="true"
-      >
-        All ({allPublishedPosts.length})
-      </button>
-      {uniqueTags.map(tag => (
-        <button
-          class="post-chip rounded-lg border border-border bg-muted/30 px-3 py-1.5 font-mono text-xs font-semibold text-foreground/85 transition-all hover:border-accent hover:text-accent"
-          data-filter={tag.tag}
-          aria-pressed="false"
-        >
-          #{tag.tagName} ({tag.count})
-        </button>
-      ))}
-    </div>
-
     <!-- Active Filter Status -->
-    <div
-      id="filter-status"
-      class="hidden mt-4 text-xs font-mono opacity-70"
-    ></div>
+    <p id="filter-status" class="hidden mt-4 font-mono text-xs">
+      <span class="opacity-80"></span>
+      <button
+        type="button"
+        class="reset-filters text-accent ms-2 underline decoration-dashed underline-offset-4"
+      >
+        Show all
+      </button>
+    </p>
 
     <!-- No Results Empty State -->
     <div
@@ -115,15 +76,15 @@ const t = useTranslations(locale);
         No posts matched your current search or filter criteria.
       </p>
       <button
-        id="reset-filters"
-        class="mt-4 inline-flex cursor-pointer items-center rounded-lg border border-accent bg-accent/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-accent-strong transition-colors hover:bg-accent hover:text-background"
+        type="button"
+        class="reset-filters mt-4 inline-flex cursor-pointer items-center rounded-lg border border-accent bg-accent/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-accent-strong transition-colors hover:bg-accent hover:text-background"
       >
         Reset filters
       </button>
     </div>
 
     <!-- Post Cards -->
-    <ul id="posts-list" class="space-y-4">
+    <ul id="posts-list" class="mt-6 space-y-4">
       {page.data.map(data => (
         <Card {...data} />
       ))}
@@ -140,12 +101,9 @@ const t = useTranslations(locale);
     const searchInput =
       document.querySelector<HTMLInputElement>("#post-search");
     const clearBtn = document.querySelector<HTMLButtonElement>("#search-clear");
-    const chips = document.querySelectorAll<HTMLButtonElement>(".post-chip");
     const cards = document.querySelectorAll<HTMLElement>(".post-card");
     const emptyState = document.querySelector<HTMLElement>("#no-results");
     const statusMsg = document.querySelector<HTMLElement>("#filter-status");
-    const resetBtn =
-      document.querySelector<HTMLButtonElement>("#reset-filters");
 
     if (!cards.length) return;
 
@@ -181,31 +139,6 @@ const t = useTranslations(locale);
         }
       });
 
-      // Update chips style
-      chips.forEach(chip => {
-        const isSelected = chip.dataset.filter === currentTag;
-        chip.setAttribute("aria-pressed", isSelected ? "true" : "false");
-        if (isSelected) {
-          chip.classList.add("border-accent", "bg-accent", "text-background");
-          chip.classList.remove(
-            "border-border",
-            "bg-muted/30",
-            "text-foreground/85"
-          );
-        } else {
-          chip.classList.remove(
-            "border-accent",
-            "bg-accent",
-            "text-background"
-          );
-          chip.classList.add(
-            "border-border",
-            "bg-muted/30",
-            "text-foreground/85"
-          );
-        }
-      });
-
       // Update clear button visibility
       if (clearBtn) {
         if (currentQuery) {
@@ -223,7 +156,9 @@ const t = useTranslations(locale);
         emptyState?.classList.add("hidden");
         if (currentTag !== "all" || q) {
           if (statusMsg) {
-            statusMsg.textContent = `Showing ${matchCount} of ${cards.length} posts`;
+            const tag = currentTag === "all" ? "" : ` tagged #${currentTag}`;
+            statusMsg.querySelector("span")!.textContent =
+              `Showing ${matchCount} of ${cards.length} posts${tag}`;
             statusMsg.classList.remove("hidden");
           }
         } else {
@@ -247,15 +182,6 @@ const t = useTranslations(locale);
         );
       }
     }
-
-    // Handle chip click
-    chips.forEach(chip => {
-      chip.addEventListener("click", () => {
-        const filter = chip.dataset.filter || "all";
-        currentTag = currentTag === filter && filter !== "all" ? "all" : filter;
-        update();
-      });
-    });
 
     // Handle in-page card tag clicks
     document.querySelectorAll<HTMLAnchorElement>(".tag-link").forEach(link => {
@@ -286,13 +212,15 @@ const t = useTranslations(locale);
       }
     });
 
-    // Handle reset button in empty state
-    resetBtn?.addEventListener("click", () => {
-      currentTag = "all";
-      currentQuery = "";
-      if (searchInput) searchInput.value = "";
-      update();
-    });
+    // "Show all", and the button shown when nothing matches
+    document.querySelectorAll(".reset-filters").forEach(button =>
+      button.addEventListener("click", () => {
+        currentTag = "all";
+        currentQuery = "";
+        if (searchInput) searchInput.value = "";
+        update();
+      })
+    );
 
     // Read initial URL params
     const urlParams = new URLSearchParams(window.location.search);
@@ -324,10 +252,7 @@ const t = useTranslations(locale);
   }
 
   document.addEventListener("astro:page-load", () => {
-    if (
-      document.querySelector("#post-search") ||
-      document.querySelector(".post-chip")
-    ) {
+    if (document.querySelector("#post-search")) {
       initPostFilters();
     }
   });
